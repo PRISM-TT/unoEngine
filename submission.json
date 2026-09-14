@@ -1,0 +1,8 @@
+{
+  "game": "triad-uno-v1",
+  "protocol_version": "1.0",
+  "entrypoint": ["python", "src/benchmark_agent.py"],
+  "execution": "cpu",
+  "language": "python",
+  "models": []
+}

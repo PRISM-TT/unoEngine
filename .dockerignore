@@ -1,0 +1,10 @@
+docs/
+tests/
+tools/
+reports/
+.git/
+__pycache__/
+*.pyc
+.DS_Store
+STRATEGY.md
+README.md

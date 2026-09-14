@@ -1,0 +1,5 @@
+# unoEngine benchmark agent: standard library only, no third-party dependencies.
+#
+# The organizer tools (tools/benchmark.py) additionally need a UNO engine
+# checkout supplied via --uno; that is an organizer-side dependency, never an
+# agent runtime dependency.
