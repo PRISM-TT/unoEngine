@@ -56,6 +56,17 @@ class DangerTest(unittest.TestCase):
         aid, _ = select_action(obs, None)
         self.assertEqual(aid, "a1")
 
+    def test_reverse_direction_moves_danger_calculation(self):
+        # Direction -1 from seat 0: the next seat is 3, not 1.
+        obs = turn_obs(
+            [RED_5, RED_DRAW_TWO],
+            [play_action("a0", "h0", *RED_5),
+             play_action("a1", "h1", *RED_DRAW_TWO)],
+            active_color="red", top=dict(TOP_RED_9), direction=-1,
+            hand_sizes=(2, 6, 4, 1))
+        aid, _ = select_action(obs, None)
+        self.assertEqual(aid, "a1")
+
     def test_no_danger_no_penalty_bonus(self):
         obs = turn_obs(
             [RED_5, RED_DRAW_TWO, BLUE_1],
