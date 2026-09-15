@@ -21,13 +21,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import statistics
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).resolve()
 ENGINE_ROOT = HERE.parent.parent
@@ -37,7 +40,32 @@ POINTS = {1: 5.0, 2: 3.0, 3: 2.0, 4: 1.0}
 DRAW_POINTS = 2.75
 
 
-def find_uno_checkout(explicit=None):
+@dataclass
+class BenchOptions:
+    """Options shared across every rotation of a benchmark run."""
+
+    opponents: str
+    seed: int
+    blocks: int
+    timeout: float
+    init_timeout: float
+    max_turns: int
+
+
+@dataclass
+class _BenchContext:
+    """Everything one benchmark run needs to play a single rotation."""
+
+    runner: Any
+    config: Any
+    candidate_root: Path
+    candidate_cmd: list[str]
+    benchmark_cmd: list[str]
+    options: BenchOptions
+
+
+def find_uno_checkout(explicit: str | None = None) -> Path:
+    """Locate the UNO checkout to run opponents from."""
     if explicit:
         cand = Path(explicit)
         if (cand / "src" / "triad_uno" / "protocol.py").exists():
@@ -52,22 +80,25 @@ def find_uno_checkout(explicit=None):
     raise SystemExit("no UNO checkout found; pass --uno /path/to/UNO")
 
 
-def git_sha(path):
+def git_sha(path: Path) -> str | None:
+    """Return the HEAD commit of ``path``, or None when it is not a repo."""
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=path,
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=10,
+                             check=False)
         return out.stdout.strip() or None
     except (OSError, subprocess.SubprocessError):
         return None
 
 
-def file_sha(path):
+def file_sha(path: Path) -> str:
+    """Return a ``sha256:`` digest of one file's bytes."""
     h = hashlib.sha256()
     h.update(Path(path).read_bytes())
     return "sha256:" + h.hexdigest()
 
 
-def package_sha(package_dir):
+def package_sha(package_dir: Path) -> str:
     """Hash every source file in the agent package (sorted for stability)."""
     h = hashlib.sha256()
     for path in sorted(Path(package_dir).glob("*.py")):
@@ -76,15 +107,16 @@ def package_sha(package_dir):
     return "sha256:" + h.hexdigest()
 
 
-def load_candidate(candidate_dir):
+def load_candidate(candidate_dir: str) -> tuple[Path, dict[str, Any], list[str]]:
+    """Load and validate a candidate's manifest, returning its command."""
     root = Path(candidate_dir).resolve()
     manifest_path = root / "submission.json"
     if not manifest_path.is_file():
         raise SystemExit(f"candidate {root} has no submission.json")
     try:
-        manifest = json.loads(manifest_path.read_text())
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
-        raise SystemExit(f"candidate submission.json is not JSON: {exc}")
+        raise SystemExit(f"candidate submission.json is not JSON: {exc}") from exc
     if manifest.get("game") != "triad-uno-v1":
         raise SystemExit("candidate manifest game must be triad-uno-v1")
     if manifest.get("protocol_version") != "1.0":
@@ -100,7 +132,7 @@ def load_candidate(candidate_dir):
     # command runs from anywhere (mirrors WORKDIR-relative container runs).
     resolved = [cmd[0]]
     for arg in cmd[1:]:
-        target = (root / arg)
+        target = root / arg
         resolved.append(str(target) if target.exists() else arg)
     entry_target = root / entrypoint[1] if len(entrypoint) > 1 else None
     if entry_target is not None and not entry_target.exists():
@@ -108,98 +140,137 @@ def load_candidate(candidate_dir):
     return root, manifest, resolved
 
 
-def baseline_for(kind, seat, rotation, game_seed):
-    from triad_uno.baselines import HeuristicAgent, RandomAgent
+def baseline_for(kind: str, seat: int, rotation: int,
+                 game_seed: int) -> Any:
+    """Build one in-process baseline opponent for a seat."""
+    baselines = importlib.import_module("triad_uno.baselines")
     if kind == "random":
-        return RandomAgent(game_seed * 10 + seat)
+        return baselines.RandomAgent(game_seed * 10 + seat)
     if kind == "heuristic":
-        return HeuristicAgent(game_seed * 10 + seat)
+        return baselines.HeuristicAgent(game_seed * 10 + seat)
     if kind == "mixed":
-        cls = RandomAgent if (seat + rotation) % 2 == 0 else HeuristicAgent
+        cls = (baselines.RandomAgent if (seat + rotation) % 2 == 0
+               else baselines.HeuristicAgent)
         return cls(game_seed * 10 + seat)
     raise ValueError(f"unknown opponent kind {kind!r}")
 
 
-def run_benchmark(uno, candidate_dir, opponents, seed, blocks, report_path,
-                  timeout, init_timeout, max_turns):
+def _candidate_points(outcome: Any, seat: int) -> tuple[int | None, float]:
+    """Placement and points for the candidate seat in one outcome."""
+    placements = outcome["placements"]
+    if outcome["is_draw"]:
+        return None, DRAW_POINTS
+    placement = placements.index(seat) + 1
+    return placement, POINTS[placement]
+
+
+def _build_commands(ctx: _BenchContext, candidate_seat: int,
+                    block_seed: int, rotation: int
+                    ) -> tuple[dict[int, list[str]], dict[int, Any]]:
+    """Build the agent commands and in-process baselines for one rotation."""
+    agent_cmds: dict[int, list[str]] = {candidate_seat: ctx.candidate_cmd}
+    baselines: dict[int, Any] = {}
+    for seat in range(4):
+        if seat == candidate_seat:
+            continue
+        if ctx.options.opponents == "benchmark":
+            agent_cmds[seat] = ctx.benchmark_cmd
+        else:
+            baselines[seat] = baseline_for(ctx.options.opponents, seat,
+                                           rotation, block_seed)
+    return agent_cmds, baselines
+
+
+def _run_rotation(ctx: _BenchContext, block: int, rotation: int
+                  ) -> tuple[dict[str, Any], float]:
+    """Play one game and return its report record plus candidate points."""
+    block_seed = ctx.options.seed + block
+    candidate_seat = rotation  # cyclic seat rotation, same setup
+    game_id = f"bench-b{block}-r{rotation}"
+    agent_cmds, baselines = _build_commands(ctx, candidate_seat, block_seed,
+                                            rotation)
+    _, info = ctx.runner(
+        block_seed, agent_cmds, baselines, ctx.config,
+        timeout=ctx.options.timeout, init_timeout=ctx.options.init_timeout,
+        game_id=game_id,
+        agent_cwds={s: (str(ctx.candidate_root) if s == candidate_seat
+                        else str(ENGINE_ROOT)) for s in agent_cmds})
+    placement, points = _candidate_points(info["outcome"], candidate_seat)
+    cand_lat = info["latencies"].get(candidate_seat, [])
+    cand_faults = [f for f in info["faults"] if f["seat"] == candidate_seat]
+    record = {
+        "block": block, "rotation": rotation, "game_id": game_id,
+        "seed": block_seed, "candidate_seat": candidate_seat,
+        "opponents": ctx.options.opponents,
+        "placements": info["outcome"]["placements"],
+        "is_draw": info["outcome"]["is_draw"],
+        "candidate_placement": placement, "points": points,
+        "turns": info["turns"],
+        "fallbacks": info["fallbacks"].get(candidate_seat, 0),
+        "restarts": info["restarts"].get(candidate_seat, 0),
+        "faults": cand_faults,
+        "latency_mean_ms": (statistics.fmean(cand_lat) * 1000
+                            if cand_lat else 0.0),
+        "latency_max_ms": (max(cand_lat) * 1000 if cand_lat else 0.0),
+        "decisions": info["decisions"].get(candidate_seat, 0),
+    }
+    return record, points
+
+
+def _build_context(uno: Path, candidate_dir: str, options: BenchOptions
+                   ) -> tuple[_BenchContext, Path, dict[str, Any], list[str]]:
+    """Import the UNO engine and prepare a run context for one candidate."""
     sys.path.insert(0, str(uno / "src"))
-    from triad_uno.engine import GameConfig
-    from triad_uno.local_runner import run_protocol_game
-
+    engine = importlib.import_module("triad_uno.engine")
+    local_runner = importlib.import_module("triad_uno.local_runner")
     candidate_root, manifest, candidate_cmd = load_candidate(candidate_dir)
-    benchmark_cmd = [sys.executable, str(BENCHMARK_AGENT)]
-    config = GameConfig(max_turns=max_turns)
-    games_out = []
-    block_rows = []
+    ctx = _BenchContext(
+        runner=local_runner.run_protocol_game,
+        config=engine.GameConfig(max_turns=options.max_turns),
+        candidate_root=candidate_root,
+        candidate_cmd=candidate_cmd,
+        benchmark_cmd=[sys.executable, str(BENCHMARK_AGENT)],
+        options=options,
+    )
+    return ctx, candidate_root, manifest, candidate_cmd
 
-    for block in range(blocks):
-        block_seed = seed + block
-        block_points = []
+
+def run_benchmark(uno: Path, candidate_dir: str, options: BenchOptions) -> tuple[
+        list[dict[str, Any]], list[dict[str, Any]], Path, dict[str, Any],
+        list[str]]:
+    """Run all blocks and return games, blocks, candidate info and command."""
+    ctx, candidate_root, manifest, candidate_cmd = _build_context(
+        uno, candidate_dir, options)
+    games_out: list[dict[str, Any]] = []
+    block_rows: list[dict[str, Any]] = []
+    for block in range(options.blocks):
+        block_points: list[float] = []
         for rotation in range(4):
-            candidate_seat = rotation  # cyclic seat rotation, same setup
-            game_id = f"bench-b{block}-r{rotation}"
-            agent_cmds = {candidate_seat: candidate_cmd}
-            baselines = {}
-            if opponents == "benchmark":
-                for s in range(4):
-                    if s != candidate_seat:
-                        agent_cmds[s] = benchmark_cmd
-            else:
-                for s in range(4):
-                    if s != candidate_seat:
-                        baselines[s] = baseline_for(opponents, s, rotation,
-                                                    block_seed)
-            _, info = run_protocol_game(
-                block_seed, agent_cmds, baselines, config, timeout=timeout,
-                init_timeout=init_timeout, game_id=game_id,
-                agent_cwds={s: (str(candidate_root) if s == candidate_seat
-                                else str(ENGINE_ROOT))
-                            for s in agent_cmds})
-            outcome = info["outcome"]
-            placements = outcome["placements"]
-            if outcome["is_draw"]:
-                placement, points = None, DRAW_POINTS
-            else:
-                placement = placements.index(candidate_seat) + 1
-                points = POINTS[placement]
-            # Candidate-only fault/fallback/restart accounting.
-            cand_faults = [f for f in info["faults"]
-                           if f["seat"] == candidate_seat]
-            cand_fb = info["fallbacks"].get(candidate_seat, 0)
-            cand_rs = info["restarts"].get(candidate_seat, 0)
-            cand_lat = info["latencies"].get(candidate_seat, [])
-            games_out.append({
-                "block": block, "rotation": rotation, "game_id": game_id,
-                "seed": block_seed, "candidate_seat": candidate_seat,
-                "opponents": opponents, "placements": placements,
-                "is_draw": outcome["is_draw"],
-                "candidate_placement": placement, "points": points,
-                "turns": info["turns"], "fallbacks": cand_fb,
-                "restarts": cand_rs, "faults": cand_faults,
-                "latency_mean_ms": (statistics.fmean(cand_lat) * 1000
-                                    if cand_lat else 0.0),
-                "latency_max_ms": (max(cand_lat) * 1000 if cand_lat else 0.0),
-                "decisions": info["decisions"].get(candidate_seat, 0),
-            })
+            record, points = _run_rotation(ctx, block, rotation)
+            games_out.append(record)
             block_points.append(points)
-            print(f"  block {block} rotation {rotation} (seat {candidate_seat}): "
-                  f"placement={placement} points={points} turns={info['turns']} "
-                  f"fb={cand_fb} rs={cand_rs} faults={len(cand_faults)}", flush=True)
-        block_rows.append({"block": block, "seed": block_seed,
+            print(f"  block {block} rotation {rotation} "
+                  f"(seat {record['candidate_seat']}): "
+                  f"placement={record['candidate_placement']} "
+                  f"points={points} turns={record['turns']} "
+                  f"fb={record['fallbacks']} rs={record['restarts']} "
+                  f"faults={len(record['faults'])}", flush=True)
+        block_rows.append({"block": block, "seed": options.seed + block,
                            "mean_points": statistics.fmean(block_points)})
-
     return games_out, block_rows, candidate_root, manifest, candidate_cmd
 
 
-def summarize(games_out, block_rows):
+def summarize(games_out: list[dict[str, Any]],
+              block_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate per-game results into block-level and overall summary."""
     points = [g["points"] for g in games_out]
     placement_counts = {1: 0, 2: 0, 3: 0, 4: 0}
     draws = 0
-    for g in games_out:
-        if g["is_draw"]:
+    for game in games_out:
+        if game["is_draw"]:
             draws += 1
         else:
-            placement_counts[g["candidate_placement"]] += 1
+            placement_counts[game["candidate_placement"]] += 1
     block_means = [b["mean_points"] for b in block_rows]
     lat_all = [g["latency_mean_ms"] for g in games_out]
     return {
@@ -211,7 +282,8 @@ def summarize(games_out, block_rows):
         "block_mean_points": statistics.fmean(block_means) if block_means else 0.0,
         "block_stdev_points": (statistics.stdev(block_means)
                                if len(block_means) > 1 else 0.0),
-        "block_sem_points": ((statistics.stdev(block_means) / (len(block_means) ** 0.5))
+        "block_sem_points": ((statistics.stdev(block_means)
+                              / (len(block_means) ** 0.5))
                              if len(block_means) > 1 else 0.0),
         "latency_mean_ms": statistics.fmean(lat_all) if lat_all else 0.0,
         "latency_max_ms": max((g["latency_max_ms"] for g in games_out),
@@ -222,7 +294,8 @@ def summarize(games_out, block_rows):
     }
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
+    """Parse arguments, run the benchmark, and write the report."""
     ap = argparse.ArgumentParser(description="unoEngine organizer benchmark")
     ap.add_argument("--uno", default=None, help="UNO engine checkout path")
     ap.add_argument("--candidate", required=True,
@@ -243,9 +316,12 @@ def main(argv=None):
     print(f"benchmark: uno={uno} candidate={args.candidate} "
           f"opponents={args.opponents} seed={args.seed} blocks={args.blocks}")
     started = time.time()
-    games_out, block_rows, candidate_root, manifest, candidate_cmd = run_benchmark(
-        uno, args.candidate, args.opponents, args.seed, args.blocks,
-        args.report, args.timeout, args.init_timeout, args.max_turns)
+    options = BenchOptions(
+        opponents=args.opponents, seed=args.seed, blocks=args.blocks,
+        timeout=args.timeout, init_timeout=args.init_timeout,
+        max_turns=args.max_turns)
+    games_out, block_rows, candidate_root, manifest, candidate_cmd = (
+        run_benchmark(uno, args.candidate, options))
     summary = summarize(games_out, block_rows)
     report = {
         "tool": "unoEngine benchmark",
@@ -278,12 +354,15 @@ def main(argv=None):
         ENGINE_ROOT / "reports" /
         f"benchmark-{args.opponents}-seed{args.seed}-b{args.blocks}.json")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(report, indent=2))
-    print(f"benchmark: {summary['games']} games, mean_points={summary['mean_points']:.3f} "
-          f"(block sem={summary['block_sem_points']:.3f}), draws={summary['draws']}, "
-          f"fallbacks={summary['total_fallbacks']}, faults={summary['total_faults']}")
+    dest.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"benchmark: {summary['games']} games, "
+          f"mean_points={summary['mean_points']:.3f} "
+          f"(block sem={summary['block_sem_points']:.3f}), "
+          f"draws={summary['draws']}, fallbacks={summary['total_fallbacks']}, "
+          f"faults={summary['total_faults']}")
     print(f"benchmark: report -> {dest}")
-    return 0 if summary["total_fallbacks"] == 0 and summary["total_faults"] == 0 else 2
+    return (0 if summary["total_fallbacks"] == 0
+            and summary["total_faults"] == 0 else 2)
 
 
 if __name__ == "__main__":

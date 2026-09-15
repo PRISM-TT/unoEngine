@@ -9,6 +9,9 @@ otherwise). Faces carry no identities: everything here is public knowledge.
 from __future__ import annotations
 
 from collections import Counter
+from typing import Any, cast
+
+Face = tuple[str | None, str, int | None]
 
 COLORS = ("red", "yellow", "green", "blue")
 NUMBER = "number"
@@ -20,9 +23,9 @@ WILD_DRAW_FOUR = "wild_draw_four"
 COLOURED_ACTIONS = (SKIP, REVERSE, DRAW_TWO)
 
 
-def build_deck_faces() -> list[tuple]:
+def build_deck_faces() -> list[Face]:
     """All 108 faces with canonical multiplicities."""
-    faces: list[tuple] = []
+    faces: list[Face] = []
     for color in COLORS:
         faces.append((color, NUMBER, 0))
         for value in range(1, 10):
@@ -35,15 +38,16 @@ def build_deck_faces() -> list[tuple]:
     return faces
 
 
-DECK_COUNTER: Counter = Counter(build_deck_faces())
+DECK_COUNTER: Counter[Face] = Counter(build_deck_faces())
 
 
-def face_of(card: dict) -> tuple:
+def face_of(card: dict[str, Any]) -> Face:
     """Normalize an observation card dict to a face tuple."""
-    return (card.get("color"), card.get("kind"), card.get("value"))
+    return cast(Face, (card.get("color"), card.get("kind"),
+                       card.get("value")))
 
 
-def is_playable_face(face: tuple, top: tuple, active_color,
+def is_playable_face(face: Face, top: Face, active_color: str | None,
                      hand_has_active_color: bool) -> bool:
     """Exact single-card legality for a known face (mirrors the event rules).
 

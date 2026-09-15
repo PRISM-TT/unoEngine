@@ -1,0 +1,31 @@
+# Tooling configuration for the unoEngine benchmark agent.
+#
+# The runtime has no third-party dependencies; this file only configures the
+# local lint and type tools. The vendored wire contract in
+# ``src/uno_benchmark/protocol.py`` ships byte-for-byte from the UNO engine
+# revision recorded in ``src/uno_benchmark/VENDOR.json``, so it must not be
+# edited to satisfy a linter and is excluded from the checks below.
+
+[tool.pylint.main]
+ignore-paths = [".*uno_benchmark/protocol[.]py$"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.isort]
+line_length = 100
+profile = "black"
+
+[tool.pylint.similarities]
+# Each test module carries the same tiny path bootstrap so it can run both
+# under discovery and directly; that is intentional duplication.
+min-similarity-lines = 12
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src", "tests", "tools", "examples"]
+
+[[tool.mypy.overrides]]
+module = "uno_benchmark.protocol"
+ignore_errors = true

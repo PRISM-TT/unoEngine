@@ -28,7 +28,7 @@ from __future__ import annotations
 from collections import Counter
 from math import comb
 
-from uno_benchmark.cards import COLOURED_ACTIONS, NUMBER, WILD, WILD_DRAW_FOUR
+from uno_benchmark.cards import COLOURED_ACTIONS, NUMBER, WILD, WILD_DRAW_FOUR, Face
 
 
 def prob_none(population: int, successes: int, draws: int) -> float:
@@ -47,7 +47,18 @@ def prob_none(population: int, successes: int, draws: int) -> float:
     return comb(failures, draws) / comb(population, draws)
 
 
-def count_pool_faces(pool: Counter, active_color, top: tuple) -> tuple[int, int]:
+def _face_matches(color: str | None, kind: str, value: int | None,
+                  active_color: str | None, top: Face) -> bool:
+    """Whether a non-wild face matches the current context."""
+    if color == active_color:
+        return True
+    if kind == NUMBER and top[1] == NUMBER and value == top[2]:
+        return True
+    return kind in COLOURED_ACTIONS and top[1] == kind
+
+
+def count_pool_faces(pool: Counter[Face], active_color: str | None,
+                     top: Face) -> tuple[int, int]:
     """Split the unknown pool for one context.
 
     Returns ``(n_match, n_wd4)``: faces playable ignoring the WD4
@@ -57,27 +68,24 @@ def count_pool_faces(pool: Counter, active_color, top: tuple) -> tuple[int, int]
     """
     n_match = 0
     n_wd4 = 0
-    top_kind, top_value = top[1], top[2]
     for (color, kind, value), count in pool.items():
         if kind == WILD_DRAW_FOUR:
             n_wd4 += count
-            continue
-        if kind == WILD:
-            n_match += count
-            continue
-        if color == active_color:
-            n_match += count
-        elif kind == NUMBER and top_kind == NUMBER and value == top_value:
-            n_match += count
-        elif kind in COLOURED_ACTIONS and top_kind == kind:
+        elif (kind == WILD
+              or _face_matches(color, kind, value, active_color, top)):
             n_match += count
     return n_match, n_wd4
 
 
 def prob_can_play(hand_size: int, constrained: int, pool_total: int,
-                  n_match: int, n_wd4: int,
+                  pool_counts: tuple[int, int],
                   context_matches: bool) -> float:
-    """P(seat holds a legal play for the given context)."""
+    """P(seat holds a legal play for the given context).
+
+    ``pool_counts`` is the ``(n_match, n_wd4)`` split from
+    :func:`count_pool_faces`.
+    """
+    n_match, n_wd4 = pool_counts
     if hand_size <= 0 or pool_total <= 0:
         return 0.0
     hand_size = min(hand_size, pool_total)
@@ -91,6 +99,9 @@ def prob_can_play(hand_size: int, constrained: int, pool_total: int,
     return 1.0 - prob_none(pool_total, n_match + n_wd4, free)
 
 
-def prob_must_draw(*args, **kwargs) -> float:
+def prob_must_draw(hand_size: int, constrained: int, pool_total: int,
+                   pool_counts: tuple[int, int],
+                   context_matches: bool) -> float:
     """P(seat has no legal play) = complement of :func:`prob_can_play`."""
-    return 1.0 - prob_can_play(*args, **kwargs)
+    return 1.0 - prob_can_play(
+        hand_size, constrained, pool_total, pool_counts, context_matches)

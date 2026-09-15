@@ -26,27 +26,20 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from typing import Any
 
-from uno_benchmark.cards import (
-    COLOURED_ACTIONS,
-    DRAW_TWO,
-    NUMBER,
-    REVERSE,
-    SKIP,
-    WILD,
-    WILD_DRAW_FOUR,
-    build_deck_faces,
-    face_of,
-)
+from uno_benchmark.cards import WILD, WILD_DRAW_FOUR, Face, build_deck_faces, face_of
 
-DECK_COUNTER: Counter = Counter(build_deck_faces())
+DECK_COUNTER: Counter[Face] = Counter(build_deck_faces())
 
 
 @dataclass
 class SeatBelief:
-    """Absence knowledge for one opponent seat."""
+    """Absence knowledge for one opponent seat (index = seat number).
 
-    seat: int
+    The seat number is implied by its position in :attr:`TableBeliefs.seats`.
+    """
+
     has_constraint: bool = False
     constraint_color: str | None = None
     constraint_kind: str | None = None
@@ -62,13 +55,16 @@ class SeatBelief:
         covered = self.hand_before - self.plays_after + self.auto_kept
         return max(0, min(covered, current_hand))
 
-    def matches_context(self, active_color, top_kind, top_value) -> bool:
+    def matches_context(self, active_color: str | None, top_kind: str,
+                        top_value: int | None) -> bool:
+        """Whether this seat's absence info applies to the current context."""
         return (self.has_constraint
                 and self.constraint_color == active_color
                 and self.constraint_kind == top_kind
                 and self.constraint_value == top_value)
 
     def clear(self) -> None:
+        """Drop this seat's absence info (e.g. after it finished)."""
         self.has_constraint = False
         self.constraint_color = None
         self.constraint_kind = None
@@ -80,89 +76,136 @@ class SeatBelief:
 
 @dataclass
 class TableBeliefs:
-    discard: list = field(default_factory=list)  # believed discard identities
-    top: tuple | None = None
+    """Replayed public table state plus per-seat absence knowledge."""
+
+    discard: list[Face] = field(default_factory=list)  # believed discard faces
+    top: Face | None = None
     active_color: str | None = None
-    seats: list = field(default_factory=list)  # SeatBelief per seat 0..3
+    seats: list[SeatBelief] = field(default_factory=list)  # per seat 0..3
     consistent: bool = True  # replay agrees with the observation
 
 
-def reconstruct(history: list, own_seat: int) -> TableBeliefs:
+@dataclass
+class _ReplayState:
+    """Mutable cursor over the public table state while replaying."""
+
+    discard: list[Face] = field(default_factory=list)
+    top: Face | None = None
+    active: str | None = None
+
+
+def _set_initial_discard(state: _ReplayState, card: Any) -> None:
+    """Reset the discard pile from a start / initial-discard event."""
+    face = face_of(card or {})
+    state.discard = [face]
+    state.top = face
+    state.active = face[0]
+
+
+def _replay_play(beliefs: TableBeliefs, state: _ReplayState,
+                 ev: dict[str, Any], own_seat: int) -> None:
+    """Apply a public ``play`` event to the table state."""
+    face = face_of(ev.get("card") or {})
+    state.discard.append(face)
+    state.top = face
+    # Wild choices ride on the event; coloured cards set their colour.
+    if face[1] in (WILD, WILD_DRAW_FOUR):
+        state.active = ev.get("active_color", state.active)
+    else:
+        state.active = face[0]
+    seat = ev.get("seat")
+    # from_draw plays spend the just-drawn card, not a constrained one.
+    if seat is not None and seat != own_seat and not ev.get("from_draw"):
+        beliefs.seats[seat].plays_after += 1
+
+
+def _replay_normal_draw(beliefs: TableBeliefs, state: _ReplayState,
+                        ev: dict[str, Any], own_seat: int) -> None:
+    """Record the absence constraint proven by a normal draw."""
+    seat = ev.get("seat")
+    top = state.top
+    if seat is None or seat == own_seat or top is None:
+        return
+    drawn = int(ev.get("drawn") or 0)
+    sizes = ev.get("hand_sizes") or []
+    hand_before = sizes[seat] - drawn if seat < len(sizes) else 0
+    belief = beliefs.seats[seat]
+    belief.has_constraint = True
+    belief.constraint_color = state.active
+    belief.constraint_kind = top[1]
+    belief.constraint_value = top[2]
+    belief.hand_before = max(0, hand_before)
+    belief.plays_after = 0
+    belief.auto_kept = 0
+
+
+def _replay_keep_auto(beliefs: TableBeliefs, ev: dict[str, Any],
+                      own_seat: int) -> None:
+    """Record an auto-kept draw proven unplayable in a matching context."""
+    seat = ev.get("seat")
+    if seat is None or seat == own_seat:
+        return
+    belief = beliefs.seats[seat]
+    if belief.has_constraint:
+        belief.auto_kept += 1
+
+
+def _replay_finish(beliefs: TableBeliefs, ev: dict[str, Any],
+                   own_seat: int) -> None:
+    """Clear a seat's constraints once it finishes."""
+    seat = ev.get("seat")
+    if seat is not None and seat != own_seat:
+        beliefs.seats[seat].clear()
+
+
+def _check_recycling(beliefs: TableBeliefs, state: _ReplayState,
+                     reported: Any) -> None:
+    """Update discard identities when public sizes show a recycle."""
+    if not isinstance(reported, int):
+        return
+    if state.top is not None and reported < len(state.discard):
+        # The engine keeps only the top discard; every other discard card
+        # re-entered the unknown pool.
+        state.discard = [state.top]
+    elif reported > len(state.discard):
+        beliefs.consistent = False
+
+
+def _replay_event(beliefs: TableBeliefs, state: _ReplayState,
+                  ev: dict[str, Any], own_seat: int) -> None:
+    """Apply one public history event to the table state."""
+    etype = ev.get("type")
+    if etype == "game_start":
+        _set_initial_discard(state, ev.get("initial_discard"))
+    elif etype == "initial_discard":
+        _set_initial_discard(state, ev.get("card"))
+    elif etype == "initial_color_choice":
+        state.active = ev.get("color")
+    elif etype == "play":
+        _replay_play(beliefs, state, ev, own_seat)
+    elif etype == "draw":
+        _replay_normal_draw(beliefs, state, ev, own_seat)
+    elif etype == "keep_auto":
+        _replay_keep_auto(beliefs, ev, own_seat)
+    elif etype in ("finish", "finish_auto"):
+        _replay_finish(beliefs, ev, own_seat)
+    _check_recycling(beliefs, state, ev.get("discard_pile_size"))
+
+
+def reconstruct(history: list[dict[str, Any]], own_seat: int) -> TableBeliefs:
     """Replay public events into table beliefs (no hidden state used)."""
-    beliefs = TableBeliefs(seats=[SeatBelief(seat=s) for s in range(4)])
-    discard: list = []
-    top = None
-    active = None
-
+    beliefs = TableBeliefs(seats=[SeatBelief() for _ in range(4)])
+    state = _ReplayState()
     for ev in history:
-        etype = ev.get("type")
-        seat = ev.get("seat")
-        if etype == "game_start":
-            init = ev.get("initial_discard") or {}
-            face = face_of(init)
-            discard = [face]
-            top = face
-            active = face[0]
-        elif etype == "initial_discard":
-            face = face_of(ev.get("card") or {})
-            discard = [face]
-            top = face
-            active = face[0]
-        elif etype == "initial_color_choice":
-            active = ev.get("color")
-        elif etype == "play":
-            face = face_of(ev.get("card") or {})
-            discard.append(face)
-            top = face
-            # Wild choices ride on the event; coloured cards set their colour.
-            if face[1] in (WILD, WILD_DRAW_FOUR):
-                active = ev.get("active_color", active)
-            else:
-                active = face[0]
-            if seat is not None and seat != own_seat:
-                if not ev.get("from_draw"):
-                    beliefs.seats[seat].plays_after += 1
-                # from_draw plays spend the just-drawn card, not a
-                # previously constrained one.
-        elif etype == "draw":
-            drawn = int(ev.get("drawn") or 0)
-            if seat is not None and seat != own_seat and top is not None:
-                sizes = ev.get("hand_sizes") or []
-                hand_before = sizes[seat] - drawn if seat < len(sizes) else 0
-                belief = beliefs.seats[seat]
-                belief.has_constraint = True
-                belief.constraint_color = active
-                belief.constraint_kind = top[1]
-                belief.constraint_value = top[2]
-                belief.hand_before = max(0, hand_before)
-                belief.plays_after = 0
-                belief.auto_kept = 0
-        elif etype == "keep_auto":
-            if seat is not None and seat != own_seat:
-                belief = beliefs.seats[seat]
-                if belief.has_constraint:
-                    # The drawn card was proven unplayable in this context.
-                    belief.auto_kept += 1
-        elif etype in ("finish", "finish_auto"):
-            if seat is not None and seat != own_seat:
-                beliefs.seats[seat].clear()
-        # Recycling is public: the engine keeps only the top discard, so a
-        # reported discard size below our tracked size means every other
-        # discard card re-entered the unknown pool.
-        reported = ev.get("discard_pile_size")
-        if (isinstance(reported, int) and top is not None
-                and reported < len(discard)):
-            discard = [top]
-        elif (isinstance(reported, int) and reported > len(discard)):
-            beliefs.consistent = False
-
-    beliefs.discard = discard
-    beliefs.top = top
-    beliefs.active_color = active
+        _replay_event(beliefs, state, ev, own_seat)
+    beliefs.discard = state.discard
+    beliefs.top = state.top
+    beliefs.active_color = state.active
     return beliefs
 
 
-def unknown_counter(hand_faces: list, discard_faces: list) -> Counter:
+def unknown_counter(hand_faces: list[Face],
+                    discard_faces: list[Face]) -> Counter[Face]:
     """Cards not in our hand and not in the known discard pile.
 
     These are exactly the other hands plus the draw pile (recycled cards
@@ -179,7 +222,7 @@ def unknown_counter(hand_faces: list, discard_faces: list) -> Counter:
     return pool
 
 
-def audit_expected_unknown(hand_sizes: list, own_seat: int,
+def audit_expected_unknown(hand_sizes: list[int], own_seat: int,
                            draw_pile_size: int) -> int:
     """Expected unknown count: every other hand plus the draw pile."""
     return sum(n for s, n in enumerate(hand_sizes) if s != own_seat) + draw_pile_size

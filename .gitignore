@@ -7,3 +7,6 @@ reports/*.json
 !reports/bench-vs-random.json
 !reports/bench-vs-heuristic.json
 !reports/bench-sdk-vs-benchmark.json
+.ruff_cache/
+.mypy_cache/
+*.env

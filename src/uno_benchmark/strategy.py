@@ -21,6 +21,10 @@ Every belief is rebuilt from the full public history on each call
 
 from __future__ import annotations
 
+from collections import Counter
+from dataclasses import dataclass
+from typing import Any
+
 from uno_benchmark import knowledge
 from uno_benchmark import probabilities as prob
 from uno_benchmark.cards import (
@@ -29,6 +33,7 @@ from uno_benchmark.cards import (
     SKIP,
     WILD,
     WILD_DRAW_FOUR,
+    Face,
     face_of,
     is_playable_face,
 )
@@ -44,7 +49,8 @@ WD4_COST = 1.0  # spending a flexible Wild Draw Four
 PLAY_TEMPO = 0.1  # tiny nudge: playing beats keeping, all else equal
 
 
-def next_unfinished(seat: int, direction: int, finished: set) -> int:
+def next_unfinished(seat: int, direction: int, finished: set[int]) -> int:
+    """Seat after ``seat`` in turn order that has not finished yet."""
     seat_now = seat
     for _ in range(4):
         seat_now = (seat_now + direction) % 4
@@ -53,29 +59,56 @@ def next_unfinished(seat: int, direction: int, finished: set) -> int:
     return seat
 
 
-def count_followup(remaining: list, new_top: tuple, new_active) -> int:
+def count_followup(remaining: list[Face], new_top: Face,
+                   new_active: str | None) -> int:
     """Exact follow-up plays in our remaining hand (we know our cards)."""
     has_color = any(color == new_active for color, _, _ in remaining)
     return sum(1 for face in remaining
                if is_playable_face(face, new_top, new_active, has_color))
 
 
-def select_action(observation: dict, agent_state):
-    """Return ``(action_id, None)``; always one of the supplied legal actions."""
-    legal = observation.get("legal_actions") or []
-    if not legal:
-        raise RuntimeError("benchmark: no legal actions supplied")
-    if len(legal) == 1:
-        return legal[0]["action_id"], None
+@dataclass
+class _TableContext:
+    """Per-decision inputs shared by the scoring helpers (immutable view)."""
 
+    seat: int
+    direction: int
+    finished: set[int]
+    hand_sizes: list[int]
+    hand_faces: list[Face]
+    beliefs: knowledge.TableBeliefs
+    pool: Counter[Face]
+
+    def pool_total(self) -> int:
+        """Total unknown cards available to the other seats."""
+        return sum(self.pool.values())
+
+    def must_draw(self, opponent: int, color: str | None, top: Face) -> float:
+        """P(``opponent`` is forced to draw in this context)."""
+        hand_size = (self.hand_sizes[opponent]
+                     if opponent < len(self.hand_sizes) else 0)
+        if opponent in self.finished or hand_size <= 0 or self.pool_total() <= 0:
+            return 0.0
+        belief = self.beliefs.seats[opponent]
+        constrained = belief.constrained_count(hand_size)
+        counts = prob.count_pool_faces(self.pool, color, top)
+        return prob.prob_must_draw(
+            hand_size, constrained, self.pool_total(), counts,
+            belief.matches_context(color, top[1], top[2]))
+
+    def block_score(self, color: str | None, top: Face) -> float:
+        """Weighted must-draw pressure on the next two opponents."""
+        first = next_unfinished(self.seat, self.direction, self.finished)
+        second = next_unfinished(first, self.direction, self.finished)
+        return (self.must_draw(first, color, top)
+                + 0.5 * self.must_draw(second, color, top))
+
+
+def _build_context(observation: dict[str, Any]) -> _TableContext:
+    """Rebuild beliefs and the unknown pool from the public observation."""
     seat = observation["seat"]
-    direction = observation.get("direction", 1)
-    finished = set(observation.get("finished_order") or [])
-    hand_sizes = list(observation.get("hand_sizes") or [0, 0, 0, 0])
     hand_faces = [face_of(card) for card in observation.get("hand") or []]
-    history = observation.get("history") or []
-
-    beliefs = knowledge.reconstruct(history, seat)
+    beliefs = knowledge.reconstruct(observation.get("history") or [], seat)
     obs_top = face_of(observation.get("top_discard") or {})
     obs_active = observation.get("active_color")
     if (not beliefs.consistent or beliefs.top != obs_top
@@ -86,30 +119,93 @@ def select_action(observation: dict, agent_state):
             belief.clear()
         beliefs.discard = []
     pool = knowledge.unknown_counter(hand_faces, beliefs.discard)
-    pool_total = sum(pool.values())
+    return _TableContext(
+        seat=seat,
+        direction=observation.get("direction", 1),
+        finished=set(observation.get("finished_order") or []),
+        hand_sizes=list(observation.get("hand_sizes") or [0, 0, 0, 0]),
+        hand_faces=hand_faces,
+        beliefs=beliefs,
+        pool=pool,
+    )
 
-    def must_draw(opponent: int, color, top: tuple) -> float:
-        hand_size = hand_sizes[opponent] if opponent < len(hand_sizes) else 0
-        if opponent in finished or hand_size <= 0 or pool_total <= 0:
-            return 0.0
-        belief = beliefs.seats[opponent]
-        constrained = belief.constrained_count(hand_size)
-        n_match, n_wd4 = prob.count_pool_faces(pool, color, top)
-        return prob.prob_must_draw(
-            hand_size, constrained, pool_total, n_match, n_wd4,
-            belief.matches_context(color, top[1], top[2]))
 
-    def block_score(color, top: tuple) -> float:
-        first = next_unfinished(seat, direction, finished)
-        second = next_unfinished(first, direction, finished)
-        return must_draw(first, color, top) + 0.5 * must_draw(second, color, top)
+def _danger_bonus(kind: str) -> float:
+    """Extra score for punishing a one-card next player."""
+    if kind in (DRAW_TWO, WILD_DRAW_FOUR):
+        return DANGER_PENALTY
+    if kind == SKIP:
+        return DANGER_SKIP
+    if kind == REVERSE:
+        return DANGER_REVERSE
+    return 0.0
 
-    next_seat = next_unfinished(seat, direction, finished)
-    danger_next = (next_seat not in finished and next_seat < len(hand_sizes)
-                   and hand_sizes[next_seat] == 1)
+
+def _score_play(ctx: _TableContext, action: dict[str, Any],
+                danger_next: bool) -> float:
+    """Score a ``play`` action on the shared scale."""
+    face = face_of(action.get("card") or {})
+    wild = face[1] in (WILD, WILD_DRAW_FOUR)
+    color = action.get("color") if wild else face[0]
+    new_top: Face = (None, face[1], None) if wild else face
+    remaining = list(ctx.hand_faces)
+    try:
+        remaining.remove(face)
+    except ValueError:
+        pass
+    score = (W_FOLLOW * count_followup(remaining, new_top, color)
+             + W_BLOCK * ctx.block_score(color, new_top)
+             + PLAY_TEMPO)
+    if face[1] == WILD:
+        score -= WILD_COST
+    elif face[1] == WILD_DRAW_FOUR:
+        score -= WD4_COST
+    if danger_next:
+        score += _danger_bonus(face[1])
+    return score
+
+
+def _score_action(ctx: _TableContext, action: dict[str, Any],
+                  danger_next: bool, obs_top: Face,
+                  obs_active: str | None) -> float | None:
+    """Score one legal action, or ``None`` for an unknown action type."""
+    atype = action.get("type")
+    if atype == "draw":
+        return 0.0  # only legal option in its phase (fast path above)
+    if atype == "keep":
+        return (W_FOLLOW * count_followup(ctx.hand_faces, obs_top, obs_active)
+                + W_BLOCK * ctx.block_score(obs_active, obs_top))
+    if atype == "choose_color":
+        color = action.get("color")
+        return (W_FOLLOW * count_followup(ctx.hand_faces, obs_top, color)
+                + W_BLOCK * ctx.block_score(color, obs_top))
+    if atype == "play":
+        return _score_play(ctx, action, danger_next)
+    return None
+
+
+def select_action(observation: dict[str, Any],
+                  _agent_state: Any) -> tuple[str, Any]:
+    """Return ``(action_id, None)``; always one of the supplied legal actions.
+
+    The benchmark is stateless, so the incoming checkpoint is ignored.
+    """
+    legal = observation.get("legal_actions") or []
+    if not legal:
+        raise RuntimeError("benchmark: no legal actions supplied")
+    if len(legal) == 1:
+        return legal[0]["action_id"], None
+
+    ctx = _build_context(observation)
+    obs_top = face_of(observation.get("top_discard") or {})
+    obs_active = observation.get("active_color")
+    next_seat = next_unfinished(ctx.seat, ctx.direction, ctx.finished)
+    danger_next = (next_seat not in ctx.finished
+                   and next_seat < len(ctx.hand_sizes)
+                   and ctx.hand_sizes[next_seat] == 1)
 
     # 1. Finish immediately when possible.
-    if len(hand_faces) == 1:
+    if len(ctx.hand_faces) == 1:
         for action in legal:
             if action.get("type") == "play":
                 return action["action_id"], None
@@ -117,40 +213,8 @@ def select_action(observation: dict, agent_state):
     best_id = legal[0]["action_id"]
     best_score = None
     for action in legal:
-        atype = action.get("type")
-        if atype == "draw":
-            score = 0.0  # only legal option in its phase (fast path above)
-        elif atype == "keep":
-            score = (W_FOLLOW * count_followup(hand_faces, obs_top, obs_active)
-                     + W_BLOCK * block_score(obs_active, obs_top))
-        elif atype == "choose_color":
-            color = action.get("color")
-            score = (W_FOLLOW * count_followup(hand_faces, obs_top, color)
-                     + W_BLOCK * block_score(color, obs_top))
-        elif atype == "play":
-            face = face_of(action.get("card") or {})
-            color = action.get("color") if face[1] in (WILD, WILD_DRAW_FOUR) else face[0]
-            new_top = (None, face[1], None) if face[1] in (WILD, WILD_DRAW_FOUR) else face
-            remaining = list(hand_faces)
-            try:
-                remaining.remove(face)
-            except ValueError:
-                pass
-            score = (W_FOLLOW * count_followup(remaining, new_top, color)
-                     + W_BLOCK * block_score(color, new_top)
-                     + PLAY_TEMPO)
-            if face[1] == WILD:
-                score -= WILD_COST
-            elif face[1] == WILD_DRAW_FOUR:
-                score -= WD4_COST
-            if danger_next:
-                if face[1] in (DRAW_TWO, WILD_DRAW_FOUR):
-                    score += DANGER_PENALTY
-                elif face[1] == SKIP:
-                    score += DANGER_SKIP
-                elif face[1] == REVERSE:
-                    score += DANGER_REVERSE
-        else:
+        score = _score_action(ctx, action, danger_next, obs_top, obs_active)
+        if score is None:
             continue  # unknown type: never select it
         if best_score is None or score > best_score:
             best_score = score

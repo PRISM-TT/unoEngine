@@ -13,8 +13,12 @@ Private organizer repository (not a participant entry). Two parts:
   blocks vs three benchmark instances) or against random / heuristic / mixed
   baselines. Needs a UNO engine checkout via `--uno`. See
   `docs/benchmark.md`.
+- **Example agents** (`examples/`): reference protocol agents (counter,
+  heuristic, random, torch, node) using the hook API; benchmark any of them
+  as a candidate with `tools/benchmark.py`.
 
 Layout: `submission.json`, `Dockerfile`, `requirements.txt`, `provenance.md`
 (package the agent exactly like a participant submission); `tests/` (run
 with `python3 -m unittest discover -s tests`); `docs/` (benchmark command,
-organizer packaging, published measurements); `reports/` (generated JSON).
+training, organizer packaging, published measurements); `examples/`
+(reference agents); `reports/` (generated JSON).

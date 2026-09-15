@@ -9,13 +9,19 @@ its beliefs from the full public history, so restarts are lossless by
 construction. See STRATEGY.md for the documented heuristic.
 """
 
-import os
+import importlib
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_SRC_DIR = Path(__file__).resolve().parent
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
-from uno_benchmark.adapter import run_agent  # noqa: E402
-from uno_benchmark.strategy import select_action  # noqa: E402
+_adapter = importlib.import_module("uno_benchmark.adapter")
+_strategy = importlib.import_module("uno_benchmark.strategy")
+
+run_agent = _adapter.run_agent
+select_action = _strategy.select_action
 
 
 if __name__ == "__main__":
