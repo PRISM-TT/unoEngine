@@ -53,13 +53,13 @@ a uniform random sample without replacement from the unknown pool
 (hypergeometric via exact `math.comb`; neutral prior conditional on the
 public counts, with the absence data carrying the information).
 
-- `P(must draw) = 1 - P(can play)`. `P(can play)` = P(a free card matches
-  colour/number/kind or is Wild) + P(no such match, but a free WD4 that is
-  actually legal).
-- **Wild Draw Four colour restriction** is enforced in the estimate: the WD4
-  term is gated on P(the hand holds no active-colour card), computed
-  hypergeometrically (covered cards are known colour-free when the context
-  matches).
+- `P(must draw) = 1 - P(can play)`, computed exactly for the model (one
+  hypergeometric term).
+- **Wild Draw Four colour restriction** is enforced with no independence
+  assumption: every active-colour card is itself playable, so "no match"
+  already implies "no active-colour card" -- exactly the condition under
+  which a WD4 is legal. The complement of "can play" is therefore simply
+  "the free sample holds neither a match face nor a WD4".
 - A matching-context constraint makes covered cards certainly unplayable; a
   changed active colour or top retires the constraint (all cards free).
   Retiring mildly overestimates opponents and therefore plays safe; this and

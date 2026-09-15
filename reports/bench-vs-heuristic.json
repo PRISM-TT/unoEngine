@@ -1,12 +1,13 @@
 {
   "tool": "unoEngine benchmark",
-  "created_utc": "2026-09-14T19:03:15Z",
-  "elapsed_s": 14.992815971374512,
+  "created_utc": "2026-09-15T05:50:06Z",
+  "elapsed_s": 14.042788028717041,
   "revisions": {
     "uno_checkout": "/Users/pixel/UNO",
     "uno_git_sha": "b7f4fac17c2846beb64d4aa496fd7eb55a962019",
     "benchmark_agent_sha256": "sha256:1773e1c07e23ee1677c7d2b2def83407009e17dee28500b0b52d76c614a75cdf",
-    "candidate_git_sha": null
+    "benchmark_package_sha256": "sha256:c28a62eaf1a6c395aab4da11294cf610cdc85eacb1585ec443dbe7c562b02448",
+    "candidate_git_sha": "52d9e67126b9a52733d4be665925314db1c0ca1f"
   },
   "commands": {
     "candidate": [
@@ -54,18 +55,18 @@
     "games": 400,
     "blocks": 100,
     "placement_counts": {
-      "1": 99,
-      "2": 102,
-      "3": 98,
-      "4": 101
+      "1": 98,
+      "2": 103,
+      "3": 101,
+      "4": 98
     },
     "draws": 0,
-    "mean_points": 2.745,
-    "block_mean_points": 2.745,
-    "block_stdev_points": 0.7186020379103366,
-    "block_sem_points": 0.07186020379103367,
-    "latency_mean_ms": 0.21096325138836172,
-    "latency_max_ms": 1.0603750124573708,
+    "mean_points": 2.7475,
+    "block_mean_points": 2.7475,
+    "block_stdev_points": 0.6858002403739515,
+    "block_sem_points": 0.06858002403739515,
+    "latency_mean_ms": 0.20058310215718528,
+    "latency_max_ms": 1.4242500765249133,
     "total_fallbacks": 0,
     "total_restarts": 0,
     "total_faults": 0
@@ -74,7 +75,7 @@
     {
       "block": 0,
       "seed": 1,
-      "mean_points": 1.75
+      "mean_points": 2.25
     },
     {
       "block": 1,
@@ -124,7 +125,7 @@
     {
       "block": 10,
       "seed": 11,
-      "mean_points": 4.0
+      "mean_points": 4.25
     },
     {
       "block": 11,
@@ -164,7 +165,7 @@
     {
       "block": 18,
       "seed": 19,
-      "mean_points": 3.0
+      "mean_points": 2.75
     },
     {
       "block": 19,
@@ -179,7 +180,7 @@
     {
       "block": 21,
       "seed": 22,
-      "mean_points": 2.0
+      "mean_points": 2.5
     },
     {
       "block": 22,
@@ -189,7 +190,7 @@
     {
       "block": 23,
       "seed": 24,
-      "mean_points": 2.75
+      "mean_points": 3.0
     },
     {
       "block": 24,
@@ -304,7 +305,7 @@
     {
       "block": 46,
       "seed": 47,
-      "mean_points": 2.25
+      "mean_points": 2.5
     },
     {
       "block": 47,
@@ -379,7 +380,7 @@
     {
       "block": 61,
       "seed": 62,
-      "mean_points": 3.5
+      "mean_points": 3.25
     },
     {
       "block": 62,
@@ -414,7 +415,7 @@
     {
       "block": 68,
       "seed": 69,
-      "mean_points": 5.0
+      "mean_points": 4.0
     },
     {
       "block": 69,
@@ -434,7 +435,7 @@
     {
       "block": 72,
       "seed": 73,
-      "mean_points": 2.75
+      "mean_points": 2.5
     },
     {
       "block": 73,
@@ -509,7 +510,7 @@
     {
       "block": 87,
       "seed": 88,
-      "mean_points": 2.5
+      "mean_points": 2.75
     },
     {
       "block": 88,
@@ -582,20 +583,20 @@
       "opponents": "heuristic",
       "placements": [
         2,
-        3,
+        0,
         1,
-        0
+        3
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 77,
+      "candidate_placement": 2,
+      "points": 3.0,
+      "turns": 75,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18150423621309214,
-      "latency_max_ms": 0.34716702066361904,
-      "decisions": 29
+      "latency_mean_ms": 0.15632628411468533,
+      "latency_max_ms": 0.22858299780637026,
+      "decisions": 18
     },
     {
       "block": 0,
@@ -617,8 +618,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.39126438998871227,
-      "latency_max_ms": 0.7124169496819377,
+      "latency_mean_ms": 0.3872235062193464,
+      "latency_max_ms": 0.6702500395476818,
       "decisions": 110
     },
     {
@@ -641,8 +642,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19679174292832613,
-      "latency_max_ms": 0.3702499670907855,
+      "latency_mean_ms": 0.1899540948215872,
+      "latency_max_ms": 0.2959580160677433,
       "decisions": 20
     },
     {
@@ -665,8 +666,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14010537415742874,
-      "latency_max_ms": 0.20558398682624102,
+      "latency_mean_ms": 0.14764711479930318,
+      "latency_max_ms": 0.2406249986961484,
       "decisions": 17
     },
     {
@@ -689,8 +690,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24351569300051779,
-      "latency_max_ms": 0.3060000017285347,
+      "latency_mean_ms": 0.2276067461934872,
+      "latency_max_ms": 0.3169159172102809,
       "decisions": 16
     },
     {
@@ -713,8 +714,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1611597965367966,
-      "latency_max_ms": 0.2507499884814024,
+      "latency_mean_ms": 0.16269444798429808,
+      "latency_max_ms": 0.21691701840609312,
       "decisions": 18
     },
     {
@@ -737,8 +738,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15488130828508964,
-      "latency_max_ms": 0.2589999930933118,
+      "latency_mean_ms": 0.1487533042493921,
+      "latency_max_ms": 0.261582899838686,
       "decisions": 13
     },
     {
@@ -761,8 +762,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19237781719615063,
-      "latency_max_ms": 0.33308309502899647,
+      "latency_mean_ms": 0.19803608302026987,
+      "latency_max_ms": 0.3290419699624181,
       "decisions": 30
     },
     {
@@ -785,8 +786,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1999166878786954,
-      "latency_max_ms": 0.2864999696612358,
+      "latency_mean_ms": 0.187528261449188,
+      "latency_max_ms": 0.2720829797908664,
       "decisions": 22
     },
     {
@@ -809,8 +810,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2264008199905648,
-      "latency_max_ms": 0.4176250658929348,
+      "latency_mean_ms": 0.2188246409573099,
+      "latency_max_ms": 0.33483398146927357,
       "decisions": 34
     },
     {
@@ -833,8 +834,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2534389631216263,
-      "latency_max_ms": 0.5267920205369592,
+      "latency_mean_ms": 0.25363372054037664,
+      "latency_max_ms": 0.5411249585449696,
       "decisions": 43
     },
     {
@@ -857,8 +858,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19275904734335514,
-      "latency_max_ms": 0.25954097509384155,
+      "latency_mean_ms": 0.19354352970486102,
+      "latency_max_ms": 0.277375103905797,
       "decisions": 23
     },
     {
@@ -881,8 +882,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21068587571986622,
-      "latency_max_ms": 0.4027080722153187,
+      "latency_mean_ms": 0.24414975888322332,
+      "latency_max_ms": 1.4242500765249133,
       "decisions": 37
     },
     {
@@ -905,8 +906,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16283684332544604,
-      "latency_max_ms": 0.24058297276496887,
+      "latency_mean_ms": 0.16978815741216144,
+      "latency_max_ms": 0.2790839644148946,
       "decisions": 12
     },
     {
@@ -929,8 +930,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19775394321186468,
-      "latency_max_ms": 0.32416696194559336,
+      "latency_mean_ms": 0.19151828018948436,
+      "latency_max_ms": 0.29195903334766626,
       "decisions": 32
     },
     {
@@ -953,8 +954,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18357220105826855,
-      "latency_max_ms": 0.20945793949067593,
+      "latency_mean_ms": 0.17516106211890778,
+      "latency_max_ms": 0.20108302123844624,
       "decisions": 15
     },
     {
@@ -977,8 +978,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1933334195720298,
-      "latency_max_ms": 0.2943329745903611,
+      "latency_mean_ms": 0.18716086300888232,
+      "latency_max_ms": 0.2693330170586705,
       "decisions": 7
     },
     {
@@ -1001,8 +1002,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1829018583521247,
-      "latency_max_ms": 0.2275420119985938,
+      "latency_mean_ms": 0.18111986162907937,
+      "latency_max_ms": 0.22195803467184305,
       "decisions": 17
     },
     {
@@ -1025,8 +1026,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14107855450775889,
-      "latency_max_ms": 0.20733301062136889,
+      "latency_mean_ms": 0.13393042091694143,
+      "latency_max_ms": 0.2008749870583415,
       "decisions": 9
     },
     {
@@ -1049,8 +1050,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.25270518381148577,
-      "latency_max_ms": 0.42333395686000586,
+      "latency_mean_ms": 0.259408109391538,
+      "latency_max_ms": 0.3893329994753003,
       "decisions": 39
     },
     {
@@ -1073,8 +1074,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17743287911719602,
-      "latency_max_ms": 0.29925000853836536,
+      "latency_mean_ms": 0.17498192154680905,
+      "latency_max_ms": 0.291000003926456,
       "decisions": 23
     },
     {
@@ -1097,8 +1098,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13239950446101525,
-      "latency_max_ms": 0.17787492834031582,
+      "latency_mean_ms": 0.13910406657184163,
+      "latency_max_ms": 0.1799170859158039,
       "decisions": 12
     },
     {
@@ -1121,8 +1122,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.35224626084196975,
-      "latency_max_ms": 0.6169578991830349,
+      "latency_mean_ms": 0.35102846926416864,
+      "latency_max_ms": 0.5930829793214798,
       "decisions": 88
     },
     {
@@ -1145,8 +1146,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23679791663128597,
-      "latency_max_ms": 0.34595909528434277,
+      "latency_mean_ms": 0.24279795784073382,
+      "latency_max_ms": 0.3442909801378846,
       "decisions": 26
     },
     {
@@ -1165,13 +1166,13 @@
       "is_draw": false,
       "candidate_placement": 3,
       "points": 2.0,
-      "turns": 109,
+      "turns": 90,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2576160948679206,
-      "latency_max_ms": 0.42337505146861076,
-      "decisions": 42
+      "latency_mean_ms": 0.21726357930850598,
+      "latency_max_ms": 0.3426669863983989,
+      "decisions": 31
     },
     {
       "block": 6,
@@ -1193,8 +1194,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14395388360652658,
-      "latency_max_ms": 0.22279191762208939,
+      "latency_mean_ms": 0.13626832515001297,
+      "latency_max_ms": 0.188209000043571,
       "decisions": 9
     },
     {
@@ -1217,8 +1218,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23748177045490593,
-      "latency_max_ms": 0.5137500120326877,
+      "latency_mean_ms": 0.23405993852065876,
+      "latency_max_ms": 0.5155410617589951,
       "decisions": 32
     },
     {
@@ -1241,8 +1242,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19338363659028945,
-      "latency_max_ms": 0.36579195875674486,
+      "latency_mean_ms": 0.18565136767727766,
+      "latency_max_ms": 0.36708300467580557,
       "decisions": 19
     },
     {
@@ -1265,8 +1266,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13325384564020415,
-      "latency_max_ms": 0.193667015992105,
+      "latency_mean_ms": 0.14653016643768008,
+      "latency_max_ms": 0.22320798598229885,
       "decisions": 11
     },
     {
@@ -1289,8 +1290,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16561913902738265,
-      "latency_max_ms": 0.2560829743742943,
+      "latency_mean_ms": 0.1728154020383954,
+      "latency_max_ms": 0.27816707734018564,
       "decisions": 7
     },
     {
@@ -1313,8 +1314,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20537786747746425,
-      "latency_max_ms": 0.3231250448152423,
+      "latency_mean_ms": 0.21849138710390906,
+      "latency_max_ms": 0.33616600558161736,
       "decisions": 29
     },
     {
@@ -1337,8 +1338,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16654161019967154,
-      "latency_max_ms": 0.22908300161361694,
+      "latency_mean_ms": 0.1576279397480763,
+      "latency_max_ms": 0.21308299619704485,
       "decisions": 13
     },
     {
@@ -1361,8 +1362,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19492943717453343,
-      "latency_max_ms": 0.32666593324393034,
+      "latency_mean_ms": 0.19423382428403085,
+      "latency_max_ms": 0.29641599394381046,
       "decisions": 26
     },
     {
@@ -1385,8 +1386,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17627543355855677,
-      "latency_max_ms": 0.26050000451505184,
+      "latency_mean_ms": 0.17866904899064037,
+      "latency_max_ms": 0.25233393535017967,
       "decisions": 18
     },
     {
@@ -1409,8 +1410,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2028046983468812,
-      "latency_max_ms": 0.34804106689989567,
+      "latency_mean_ms": 0.20691932513727807,
+      "latency_max_ms": 0.3586671082302928,
       "decisions": 32
     },
     {
@@ -1433,8 +1434,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14614272263965436,
-      "latency_max_ms": 0.18495903350412846,
+      "latency_mean_ms": 0.1422855504123228,
+      "latency_max_ms": 0.17983291763812304,
       "decisions": 7
     },
     {
@@ -1457,8 +1458,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14370240803275788,
-      "latency_max_ms": 0.1888750120997429,
+      "latency_mean_ms": 0.1465951292110341,
+      "latency_max_ms": 0.1990000018849969,
       "decisions": 7
     },
     {
@@ -1469,21 +1470,21 @@
       "candidate_seat": 1,
       "opponents": "heuristic",
       "placements": [
-        3,
+        2,
         0,
         1,
-        2
+        3
       ],
       "is_draw": false,
       "candidate_placement": 3,
       "points": 2.0,
-      "turns": 120,
+      "turns": 83,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.29729696398135275,
-      "latency_max_ms": 0.42100006248801947,
-      "decisions": 40
+      "latency_mean_ms": 0.25472419691227727,
+      "latency_max_ms": 0.31949998810887337,
+      "decisions": 21
     },
     {
       "block": 9,
@@ -1505,8 +1506,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14087754243519157,
-      "latency_max_ms": 0.2227500081062317,
+      "latency_mean_ms": 0.1439477491658181,
+      "latency_max_ms": 0.21766603458672762,
       "decisions": 16
     },
     {
@@ -1529,8 +1530,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24382342096595538,
-      "latency_max_ms": 0.3197499318048358,
+      "latency_mean_ms": 0.23591263397108939,
+      "latency_max_ms": 0.2847079886123538,
       "decisions": 21
     },
     {
@@ -1543,19 +1544,19 @@
       "placements": [
         2,
         1,
-        3,
-        0
+        0,
+        3
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 78,
+      "candidate_placement": 3,
+      "points": 2.0,
+      "turns": 79,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20103650604141876,
-      "latency_max_ms": 0.313041964545846,
-      "decisions": 32
+      "latency_mean_ms": 0.19059840335764666,
+      "latency_max_ms": 0.2988750347867608,
+      "decisions": 33
     },
     {
       "block": 10,
@@ -1577,8 +1578,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17593456764838525,
-      "latency_max_ms": 0.2102500293403864,
+      "latency_mean_ms": 0.1701249774279339,
+      "latency_max_ms": 0.20295800641179085,
       "decisions": 7
     },
     {
@@ -1601,8 +1602,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1264585880562663,
-      "latency_max_ms": 0.16320799477398396,
+      "latency_mean_ms": 0.14114883794848407,
+      "latency_max_ms": 0.20899996161460876,
       "decisions": 7
     },
     {
@@ -1625,8 +1626,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14103409326211974,
-      "latency_max_ms": 0.20700006280094385,
+      "latency_mean_ms": 0.14938264873556117,
+      "latency_max_ms": 0.23950007744133472,
       "decisions": 11
     },
     {
@@ -1649,8 +1650,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1276769326068461,
-      "latency_max_ms": 0.19241601694375277,
+      "latency_mean_ms": 0.15962849526355663,
+      "latency_max_ms": 0.24887500330805779,
       "decisions": 12
     },
     {
@@ -1673,8 +1674,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16096952992180985,
-      "latency_max_ms": 0.22070808336138725,
+      "latency_mean_ms": 0.18718606637169918,
+      "latency_max_ms": 0.3233329625800252,
       "decisions": 15
     },
     {
@@ -1697,8 +1698,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15576302002255732,
-      "latency_max_ms": 0.20329200197011232,
+      "latency_mean_ms": 0.15638153462742382,
+      "latency_max_ms": 0.21425005979835987,
       "decisions": 13
     },
     {
@@ -1721,8 +1722,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17108617612393573,
-      "latency_max_ms": 0.24116691201925278,
+      "latency_mean_ms": 0.17737237794790417,
+      "latency_max_ms": 0.25512499269098043,
       "decisions": 16
     },
     {
@@ -1745,8 +1746,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2889774728291592,
-      "latency_max_ms": 0.5593330133706331,
+      "latency_mean_ms": 0.30281220669629144,
+      "latency_max_ms": 0.5518340039998293,
       "decisions": 61
     },
     {
@@ -1769,8 +1770,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18000429937321888,
-      "latency_max_ms": 0.24404097348451614,
+      "latency_mean_ms": 0.20313824796558996,
+      "latency_max_ms": 0.3951669204980135,
       "decisions": 19
     },
     {
@@ -1793,8 +1794,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23354802661660043,
-      "latency_max_ms": 0.4003749927505851,
+      "latency_mean_ms": 0.24075642806675399,
+      "latency_max_ms": 0.4307499621063471,
       "decisions": 33
     },
     {
@@ -1817,8 +1818,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13526184816977807,
-      "latency_max_ms": 0.1912080915644765,
+      "latency_mean_ms": 0.1610535795667342,
+      "latency_max_ms": 0.24466600734740496,
       "decisions": 7
     },
     {
@@ -1841,8 +1842,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23160714356760895,
-      "latency_max_ms": 0.3805840387940407,
+      "latency_mean_ms": 0.2272560336028359,
+      "latency_max_ms": 0.38824998773634434,
       "decisions": 28
     },
     {
@@ -1865,8 +1866,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18979495856910944,
-      "latency_max_ms": 0.30791701283305883,
+      "latency_mean_ms": 0.17877835780382156,
+      "latency_max_ms": 0.33408403396606445,
       "decisions": 25
     },
     {
@@ -1889,8 +1890,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15536660018066564,
-      "latency_max_ms": 0.23041595704853535,
+      "latency_mean_ms": 0.1555859964961807,
+      "latency_max_ms": 0.24275004398077726,
       "decisions": 15
     },
     {
@@ -1913,8 +1914,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17007498536258936,
-      "latency_max_ms": 0.2304170047864318,
+      "latency_mean_ms": 0.180312484735623,
+      "latency_max_ms": 0.2657499862834811,
       "decisions": 20
     },
     {
@@ -1937,8 +1938,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13818445482424327,
-      "latency_max_ms": 0.19704096484929323,
+      "latency_mean_ms": 0.14497045361037766,
+      "latency_max_ms": 0.1976670464500785,
       "decisions": 7
     },
     {
@@ -1961,8 +1962,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26044448734157616,
-      "latency_max_ms": 0.49879192374646664,
+      "latency_mean_ms": 0.26399776753452087,
+      "latency_max_ms": 0.4917919868603349,
       "decisions": 36
     },
     {
@@ -1985,8 +1986,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.33628839264565613,
-      "latency_max_ms": 0.5707499803975224,
+      "latency_mean_ms": 0.3365156280779047,
+      "latency_max_ms": 0.6109169917181134,
       "decisions": 64
     },
     {
@@ -2009,8 +2010,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2672704677952796,
-      "latency_max_ms": 0.4950410220772028,
+      "latency_mean_ms": 0.270018684297648,
+      "latency_max_ms": 0.4838330205529928,
       "decisions": 49
     },
     {
@@ -2033,8 +2034,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15075255214469507,
-      "latency_max_ms": 0.23233296815305948,
+      "latency_mean_ms": 0.1544662518426776,
+      "latency_max_ms": 0.26237498968839645,
       "decisions": 16
     },
     {
@@ -2057,8 +2058,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1598398398178128,
-      "latency_max_ms": 0.22554199676960707,
+      "latency_mean_ms": 0.15528215310321405,
+      "latency_max_ms": 0.21837500389665365,
       "decisions": 13
     },
     {
@@ -2081,8 +2082,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26529876297300165,
-      "latency_max_ms": 0.5659169983118773,
+      "latency_mean_ms": 0.2595922572815672,
+      "latency_max_ms": 0.5392919993028045,
       "decisions": 47
     },
     {
@@ -2105,8 +2106,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17130381071611364,
-      "latency_max_ms": 0.28000003658235073,
+      "latency_mean_ms": 0.17247558571398258,
+      "latency_max_ms": 0.2805829280987382,
       "decisions": 17
     },
     {
@@ -2129,8 +2130,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19330122317610815,
-      "latency_max_ms": 0.27595809660851955,
+      "latency_mean_ms": 0.1931684567931701,
+      "latency_max_ms": 0.30037504620850086,
       "decisions": 22
     },
     {
@@ -2153,8 +2154,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1667858644699057,
-      "latency_max_ms": 0.24691596627235413,
+      "latency_mean_ms": 0.16646105019996565,
+      "latency_max_ms": 0.24462502915412188,
       "decisions": 15
     },
     {
@@ -2177,8 +2178,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2609684758273692,
-      "latency_max_ms": 0.40074996650218964,
+      "latency_mean_ms": 0.24902156618391647,
+      "latency_max_ms": 0.3783750580623746,
       "decisions": 29
     },
     {
@@ -2201,8 +2202,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1447605221377065,
-      "latency_max_ms": 0.2202920150011778,
+      "latency_mean_ms": 0.1424721752603849,
+      "latency_max_ms": 0.22625003475695848,
       "decisions": 12
     },
     {
@@ -2225,8 +2226,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.156961685906236,
-      "latency_max_ms": 0.1996669452637434,
+      "latency_mean_ms": 0.1579903316898988,
+      "latency_max_ms": 0.19883306231349707,
       "decisions": 13
     },
     {
@@ -2249,8 +2250,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23486188227503463,
-      "latency_max_ms": 0.530957942828536,
+      "latency_mean_ms": 0.23298985164227157,
+      "latency_max_ms": 0.5012920591980219,
       "decisions": 29
     },
     {
@@ -2273,8 +2274,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23150974405272043,
-      "latency_max_ms": 0.35329104866832495,
+      "latency_mean_ms": 0.22557841764543862,
+      "latency_max_ms": 0.3417499829083681,
       "decisions": 34
     },
     {
@@ -2297,8 +2298,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18597600449408805,
-      "latency_max_ms": 0.26033399626612663,
+      "latency_mean_ms": 0.18026227397578104,
+      "latency_max_ms": 0.248958938755095,
       "decisions": 7
     },
     {
@@ -2321,8 +2322,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15867780894041061,
-      "latency_max_ms": 0.25441707111895084,
+      "latency_mean_ms": 0.16533756800191965,
+      "latency_max_ms": 0.24641596246510744,
       "decisions": 19
     },
     {
@@ -2333,21 +2334,21 @@
       "candidate_seat": 1,
       "opponents": "heuristic",
       "placements": [
-        2,
         0,
-        1,
-        3
+        3,
+        2,
+        1
       ],
       "is_draw": false,
-      "candidate_placement": 3,
-      "points": 2.0,
-      "turns": 113,
+      "candidate_placement": 4,
+      "points": 1.0,
+      "turns": 166,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24977491037654023,
-      "latency_max_ms": 0.40441693272441626,
-      "decisions": 42
+      "latency_mean_ms": 0.3159590996801853,
+      "latency_max_ms": 0.5315840244293213,
+      "decisions": 52
     },
     {
       "block": 18,
@@ -2369,8 +2370,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22395516107617705,
-      "latency_max_ms": 0.3434999380260706,
+      "latency_mean_ms": 0.2260430828081789,
+      "latency_max_ms": 0.3267920110374689,
       "decisions": 27
     },
     {
@@ -2393,8 +2394,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18981807709982,
-      "latency_max_ms": 0.33541698940098286,
+      "latency_mean_ms": 0.18749306133637825,
+      "latency_max_ms": 0.33429102040827274,
       "decisions": 30
     },
     {
@@ -2417,8 +2418,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20768628261672953,
-      "latency_max_ms": 0.2941660350188613,
+      "latency_mean_ms": 0.21568285107302168,
+      "latency_max_ms": 0.3222079249098897,
       "decisions": 36
     },
     {
@@ -2441,8 +2442,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18138875852205924,
-      "latency_max_ms": 0.276208040304482,
+      "latency_mean_ms": 0.1756526596312012,
+      "latency_max_ms": 0.2556659746915102,
       "decisions": 21
     },
     {
@@ -2465,8 +2466,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16721094289096072,
-      "latency_max_ms": 0.2471250481903553,
+      "latency_mean_ms": 0.15905732288956642,
+      "latency_max_ms": 0.249041011556983,
       "decisions": 16
     },
     {
@@ -2489,8 +2490,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21808644911895195,
-      "latency_max_ms": 0.33312500454485416,
+      "latency_mean_ms": 0.2207005163654685,
+      "latency_max_ms": 0.34262496046721935,
       "decisions": 27
     },
     {
@@ -2513,8 +2514,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2641888459038455,
-      "latency_max_ms": 0.4289590287953615,
+      "latency_mean_ms": 0.26713409533840604,
+      "latency_max_ms": 0.4233340732753277,
       "decisions": 32
     },
     {
@@ -2537,8 +2538,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23180844790830807,
-      "latency_max_ms": 0.4541249945759773,
+      "latency_mean_ms": 0.23348875834631758,
+      "latency_max_ms": 0.4320000298321247,
       "decisions": 37
     },
     {
@@ -2561,8 +2562,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1329169502820481,
-      "latency_max_ms": 0.18383306451141834,
+      "latency_mean_ms": 0.14172716658901083,
+      "latency_max_ms": 0.18679199274629354,
       "decisions": 11
     },
     {
@@ -2585,8 +2586,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19889585673809052,
-      "latency_max_ms": 0.32120803371071815,
+      "latency_mean_ms": 0.1801353006158024,
+      "latency_max_ms": 0.28545805253088474,
       "decisions": 20
     },
     {
@@ -2609,8 +2610,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15548699593637139,
-      "latency_max_ms": 0.27995905838906765,
+      "latency_mean_ms": 0.15224737580865622,
+      "latency_max_ms": 0.25183300022035837,
       "decisions": 16
     },
     {
@@ -2633,8 +2634,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20473449128783414,
-      "latency_max_ms": 0.2902090782299638,
+      "latency_mean_ms": 0.2023395306120316,
+      "latency_max_ms": 0.28620800003409386,
       "decisions": 27
     },
     {
@@ -2645,21 +2646,21 @@
       "candidate_seat": 2,
       "opponents": "heuristic",
       "placements": [
-        0,
         3,
-        1,
-        2
+        2,
+        0,
+        1
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 80,
+      "candidate_placement": 2,
+      "points": 3.0,
+      "turns": 126,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20150726275711223,
-      "latency_max_ms": 0.3450000658631325,
-      "decisions": 29
+      "latency_mean_ms": 0.17879995866678655,
+      "latency_max_ms": 0.26720797177404165,
+      "decisions": 20
     },
     {
       "block": 21,
@@ -2681,8 +2682,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20047095604240894,
-      "latency_max_ms": 0.356124946847558,
+      "latency_mean_ms": 0.18539780285209417,
+      "latency_max_ms": 0.3115840954706073,
       "decisions": 20
     },
     {
@@ -2705,8 +2706,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22211307077668607,
-      "latency_max_ms": 0.42170798406004906,
+      "latency_mean_ms": 0.22644490984800672,
+      "latency_max_ms": 0.3250830341130495,
       "decisions": 28
     },
     {
@@ -2729,8 +2730,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28007403792192537,
-      "latency_max_ms": 0.598000013269484,
+      "latency_mean_ms": 0.26892682589176625,
+      "latency_max_ms": 0.5500830011442304,
       "decisions": 45
     },
     {
@@ -2753,8 +2754,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2227972806643017,
-      "latency_max_ms": 0.3512079128995538,
+      "latency_mean_ms": 0.22254928692497988,
+      "latency_max_ms": 0.34200004301965237,
       "decisions": 44
     },
     {
@@ -2777,8 +2778,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28178791134533554,
-      "latency_max_ms": 0.5145840113982558,
+      "latency_mean_ms": 0.26839655104347254,
+      "latency_max_ms": 0.4875409649685025,
       "decisions": 33
     },
     {
@@ -2801,8 +2802,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17568369752124827,
-      "latency_max_ms": 0.26833300944417715,
+      "latency_mean_ms": 0.17137747422298963,
+      "latency_max_ms": 0.2562080044299364,
       "decisions": 17
     },
     {
@@ -2814,20 +2815,20 @@
       "opponents": "heuristic",
       "placements": [
         0,
-        3,
         2,
-        1
+        1,
+        3
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 144,
+      "candidate_placement": 3,
+      "points": 2.0,
+      "turns": 124,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.30665456627806026,
-      "latency_max_ms": 0.518708024173975,
-      "decisions": 45
+      "latency_mean_ms": 0.24057033442659304,
+      "latency_max_ms": 0.48762501683086157,
+      "decisions": 32
     },
     {
       "block": 23,
@@ -2849,8 +2850,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2750847804344307,
-      "latency_max_ms": 0.4528750432655215,
+      "latency_mean_ms": 0.2658651309024732,
+      "latency_max_ms": 0.4532500170171261,
       "decisions": 59
     },
     {
@@ -2873,8 +2874,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.235187413636595,
-      "latency_max_ms": 0.35816605668514967,
+      "latency_mean_ms": 0.232948551831,
+      "latency_max_ms": 0.3530000103637576,
       "decisions": 34
     },
     {
@@ -2897,8 +2898,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18102673181731785,
-      "latency_max_ms": 0.24870794732123613,
+      "latency_mean_ms": 0.18787482986226678,
+      "latency_max_ms": 0.25116605684161186,
       "decisions": 28
     },
     {
@@ -2921,8 +2922,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2242554481582422,
-      "latency_max_ms": 0.4772910615429282,
+      "latency_mean_ms": 0.2235877358256594,
+      "latency_max_ms": 0.41020801290869713,
       "decisions": 38
     },
     {
@@ -2945,8 +2946,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18503737488859578,
-      "latency_max_ms": 0.2680829493328929,
+      "latency_mean_ms": 0.18899353515160713,
+      "latency_max_ms": 0.2825420815497637,
       "decisions": 19
     },
     {
@@ -2969,8 +2970,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16473825754863874,
-      "latency_max_ms": 0.24879199918359518,
+      "latency_mean_ms": 0.16493460030428,
+      "latency_max_ms": 0.21695904433727264,
       "decisions": 7
     },
     {
@@ -2993,8 +2994,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21994675927121063,
-      "latency_max_ms": 0.38724998012185097,
+      "latency_mean_ms": 0.199530141203311,
+      "latency_max_ms": 0.31395803671330214,
       "decisions": 29
     },
     {
@@ -3017,8 +3018,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14649454193810624,
-      "latency_max_ms": 0.2180000301450491,
+      "latency_mean_ms": 0.1584861505155762,
+      "latency_max_ms": 0.2795410109683871,
       "decisions": 15
     },
     {
@@ -3041,8 +3042,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23411391806360837,
-      "latency_max_ms": 0.4117089556530118,
+      "latency_mean_ms": 0.2392658466674589,
+      "latency_max_ms": 0.42191706597805023,
       "decisions": 37
     },
     {
@@ -3065,8 +3066,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16603065499414998,
-      "latency_max_ms": 0.23945793509483337,
+      "latency_mean_ms": 0.16589992834875983,
+      "latency_max_ms": 0.2151669468730688,
       "decisions": 15
     },
     {
@@ -3089,8 +3090,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.25464513274873124,
-      "latency_max_ms": 0.5206670612096786,
+      "latency_mean_ms": 0.25202948720483426,
+      "latency_max_ms": 0.42591593228280544,
       "decisions": 58
     },
     {
@@ -3113,8 +3114,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3638303982959667,
-      "latency_max_ms": 0.5872080801054835,
+      "latency_mean_ms": 0.36238201788928304,
+      "latency_max_ms": 0.5976669490337372,
       "decisions": 71
     },
     {
@@ -3137,8 +3138,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3420708138340463,
-      "latency_max_ms": 0.5732499994337559,
+      "latency_mean_ms": 0.3403277854279925,
+      "latency_max_ms": 0.6015000399202108,
       "decisions": 60
     },
     {
@@ -3161,8 +3162,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1763417385518551,
-      "latency_max_ms": 0.3056249115616083,
+      "latency_mean_ms": 0.17947489977814257,
+      "latency_max_ms": 0.33850001636892557,
       "decisions": 20
     },
     {
@@ -3185,8 +3186,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1913762628851879,
-      "latency_max_ms": 0.33104210160672665,
+      "latency_mean_ms": 0.19799327973516717,
+      "latency_max_ms": 0.3530830144882202,
       "decisions": 31
     },
     {
@@ -3209,8 +3210,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1714844911475666,
-      "latency_max_ms": 0.24170894175767899,
+      "latency_mean_ms": 0.16884887736523524,
+      "latency_max_ms": 0.21483306773006916,
       "decisions": 16
     },
     {
@@ -3233,8 +3234,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3065530644645068,
-      "latency_max_ms": 0.50716707482934,
+      "latency_mean_ms": 0.3086458627049896,
+      "latency_max_ms": 0.530624995008111,
       "decisions": 44
     },
     {
@@ -3257,8 +3258,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1944180353191392,
-      "latency_max_ms": 0.33787498250603676,
+      "latency_mean_ms": 0.19520251401539507,
+      "latency_max_ms": 0.3155830781906843,
       "decisions": 29
     },
     {
@@ -3281,8 +3282,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13980738731333986,
-      "latency_max_ms": 0.22633292246609926,
+      "latency_mean_ms": 0.1544116166769527,
+      "latency_max_ms": 0.23866700939834118,
       "decisions": 16
     },
     {
@@ -3305,8 +3306,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27452366581807536,
-      "latency_max_ms": 0.4628329770639539,
+      "latency_mean_ms": 0.2785019959057016,
+      "latency_max_ms": 0.5488339811563492,
       "decisions": 42
     },
     {
@@ -3329,8 +3330,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3177959792461101,
-      "latency_max_ms": 0.572583987377584,
+      "latency_mean_ms": 0.3146519582089665,
+      "latency_max_ms": 0.5739580374211073,
       "decisions": 77
     },
     {
@@ -3353,8 +3354,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14551934929421315,
-      "latency_max_ms": 0.2214590786024928,
+      "latency_mean_ms": 0.14535906330610698,
+      "latency_max_ms": 0.21666695829480886,
       "decisions": 13
     },
     {
@@ -3377,8 +3378,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2045160379364259,
-      "latency_max_ms": 0.3291249740868807,
+      "latency_mean_ms": 0.20577549003064632,
+      "latency_max_ms": 0.3137079766020179,
       "decisions": 18
     },
     {
@@ -3401,8 +3402,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14680215099360794,
-      "latency_max_ms": 0.19216607324779034,
+      "latency_mean_ms": 0.147322760312818,
+      "latency_max_ms": 0.17749995458871126,
       "decisions": 8
     },
     {
@@ -3425,8 +3426,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13379154684530065,
-      "latency_max_ms": 0.20424998365342617,
+      "latency_mean_ms": 0.12461363803595304,
+      "latency_max_ms": 0.18237496260553598,
       "decisions": 11
     },
     {
@@ -3445,13 +3446,13 @@
       "is_draw": false,
       "candidate_placement": 2,
       "points": 3.0,
-      "turns": 35,
+      "turns": 31,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13285192350546518,
-      "latency_max_ms": 0.18616707529872656,
-      "decisions": 9
+      "latency_mean_ms": 0.13759140856564045,
+      "latency_max_ms": 0.21708302665501833,
+      "decisions": 10
     },
     {
       "block": 30,
@@ -3473,8 +3474,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.12887482132230485,
-      "latency_max_ms": 0.1704170135781169,
+      "latency_mean_ms": 0.14020241464355163,
+      "latency_max_ms": 0.19558402709662914,
       "decisions": 7
     },
     {
@@ -3497,8 +3498,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23536580106751487,
-      "latency_max_ms": 0.5065420409664512,
+      "latency_mean_ms": 0.23910462094301527,
+      "latency_max_ms": 0.5037919618189335,
       "decisions": 55
     },
     {
@@ -3521,8 +3522,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22689795005135238,
-      "latency_max_ms": 0.302916974760592,
+      "latency_mean_ms": 0.22305219899863005,
+      "latency_max_ms": 0.3143330104649067,
       "decisions": 20
     },
     {
@@ -3545,8 +3546,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21270832406695592,
-      "latency_max_ms": 0.43587503023445606,
+      "latency_mean_ms": 0.1872081881050359,
+      "latency_max_ms": 0.29754103161394596,
       "decisions": 22
     },
     {
@@ -3569,8 +3570,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17890391324687263,
-      "latency_max_ms": 0.288125011138618,
+      "latency_mean_ms": 0.1978403888642788,
+      "latency_max_ms": 0.33708394039422274,
       "decisions": 23
     },
     {
@@ -3593,8 +3594,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16698917961153,
-      "latency_max_ms": 0.2726670354604721,
+      "latency_mean_ms": 0.16067213500323504,
+      "latency_max_ms": 0.2617079298943281,
       "decisions": 23
     },
     {
@@ -3617,8 +3618,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1494291183703086,
-      "latency_max_ms": 0.2334589371457696,
+      "latency_mean_ms": 0.1477647148182287,
+      "latency_max_ms": 0.20062504336237907,
       "decisions": 17
     },
     {
@@ -3641,8 +3642,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.12346981516615912,
-      "latency_max_ms": 0.19287504255771637,
+      "latency_mean_ms": 0.12499635869806462,
+      "latency_max_ms": 0.2369589637964964,
       "decisions": 11
     },
     {
@@ -3665,8 +3666,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2124725170887825,
-      "latency_max_ms": 0.3472499083727598,
+      "latency_mean_ms": 0.21448677189920734,
+      "latency_max_ms": 0.3476249985396862,
       "decisions": 41
     },
     {
@@ -3689,8 +3690,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2831565256326877,
-      "latency_max_ms": 0.5526250461116433,
+      "latency_mean_ms": 0.2732133886230917,
+      "latency_max_ms": 0.49329199828207493,
       "decisions": 58
     },
     {
@@ -3713,8 +3714,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15748883809216996,
-      "latency_max_ms": 0.2125840401276946,
+      "latency_mean_ms": 0.15637509270825167,
+      "latency_max_ms": 0.21195807494223118,
       "decisions": 11
     },
     {
@@ -3737,8 +3738,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13413348545630774,
-      "latency_max_ms": 0.21716707851737738,
+      "latency_mean_ms": 0.13871924796452123,
+      "latency_max_ms": 0.22579100914299488,
       "decisions": 15
     },
     {
@@ -3761,8 +3762,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1682695389414827,
-      "latency_max_ms": 0.24312501773238182,
+      "latency_mean_ms": 0.1631720767666896,
+      "latency_max_ms": 0.23933302145451307,
       "decisions": 15
     },
     {
@@ -3785,8 +3786,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22546067147662766,
-      "latency_max_ms": 0.30804204288870096,
+      "latency_mean_ms": 0.22719975095242262,
+      "latency_max_ms": 0.280875014141202,
       "decisions": 19
     },
     {
@@ -3809,8 +3810,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2394333914188402,
-      "latency_max_ms": 0.3775829682126641,
+      "latency_mean_ms": 0.23977980682892458,
+      "latency_max_ms": 0.3794590011239052,
       "decisions": 35
     },
     {
@@ -3833,8 +3834,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1330499188043177,
-      "latency_max_ms": 0.1855409936979413,
+      "latency_mean_ms": 0.14296250883489847,
+      "latency_max_ms": 0.21829199977219105,
       "decisions": 10
     },
     {
@@ -3857,8 +3858,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21180240609855563,
-      "latency_max_ms": 0.3328339662402868,
+      "latency_mean_ms": 0.21802613735888843,
+      "latency_max_ms": 0.3305410500615835,
       "decisions": 27
     },
     {
@@ -3881,8 +3882,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1712332557265957,
-      "latency_max_ms": 0.23195799440145493,
+      "latency_mean_ms": 0.1763610091681282,
+      "latency_max_ms": 0.24808291345834732,
       "decisions": 15
     },
     {
@@ -3905,8 +3906,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17842494999058545,
-      "latency_max_ms": 0.27054199017584324,
+      "latency_mean_ms": 0.18098755390383303,
+      "latency_max_ms": 0.2790840808302164,
       "decisions": 20
     },
     {
@@ -3929,8 +3930,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.38008081879633576,
-      "latency_max_ms": 0.6672909948974848,
+      "latency_mean_ms": 0.377590165112112,
+      "latency_max_ms": 0.639874953776598,
       "decisions": 67
     },
     {
@@ -3953,8 +3954,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2238749099584917,
-      "latency_max_ms": 0.31999999191612005,
+      "latency_mean_ms": 0.2195121730134512,
+      "latency_max_ms": 0.3004170721396804,
       "decisions": 24
     },
     {
@@ -3977,8 +3978,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22131596402875306,
-      "latency_max_ms": 0.41212502401322126,
+      "latency_mean_ms": 0.2087471396501722,
+      "latency_max_ms": 0.38091593887656927,
       "decisions": 29
     },
     {
@@ -4001,8 +4002,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18277075882493093,
-      "latency_max_ms": 0.30729197897017,
+      "latency_mean_ms": 0.18647724275731226,
+      "latency_max_ms": 0.3101250622421503,
       "decisions": 22
     },
     {
@@ -4025,8 +4026,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20472853529182347,
-      "latency_max_ms": 0.3184580709785223,
+      "latency_mean_ms": 0.20041035939798213,
+      "latency_max_ms": 0.3428329946473241,
       "decisions": 33
     },
     {
@@ -4049,8 +4050,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19782462377885454,
-      "latency_max_ms": 0.2781660296022892,
+      "latency_mean_ms": 0.1843090990166131,
+      "latency_max_ms": 0.2493340289220214,
       "decisions": 19
     },
     {
@@ -4073,8 +4074,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18109076464658275,
-      "latency_max_ms": 0.23266696371138096,
+      "latency_mean_ms": 0.18713476054151268,
+      "latency_max_ms": 0.24170801043510437,
       "decisions": 17
     },
     {
@@ -4097,8 +4098,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.34201026205228613,
-      "latency_max_ms": 0.7250000489875674,
+      "latency_mean_ms": 0.3366010432603629,
+      "latency_max_ms": 0.5549169145524502,
       "decisions": 73
     },
     {
@@ -4121,8 +4122,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2292707750502114,
-      "latency_max_ms": 0.35983300767838955,
+      "latency_mean_ms": 0.23770843668339342,
+      "latency_max_ms": 0.3518749726936221,
       "decisions": 26
     },
     {
@@ -4141,12 +4142,12 @@
       "is_draw": false,
       "candidate_placement": 3,
       "points": 2.0,
-      "turns": 97,
+      "turns": 98,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24824742332942062,
-      "latency_max_ms": 0.3613339504227042,
+      "latency_mean_ms": 0.2588924516232744,
+      "latency_max_ms": 0.37820800207555294,
       "decisions": 31
     },
     {
@@ -4169,8 +4170,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18431424784163633,
-      "latency_max_ms": 0.29504101257771254,
+      "latency_mean_ms": 0.19535924366209656,
+      "latency_max_ms": 0.34308305475860834,
       "decisions": 24
     },
     {
@@ -4193,8 +4194,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16861960757523775,
-      "latency_max_ms": 0.3231670707464218,
+      "latency_mean_ms": 0.14609159746517736,
+      "latency_max_ms": 0.2263330388814211,
       "decisions": 15
     },
     {
@@ -4217,8 +4218,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19969328687610952,
-      "latency_max_ms": 0.4212080966681242,
+      "latency_mean_ms": 0.19361951324919408,
+      "latency_max_ms": 0.31820801086723804,
       "decisions": 22
     },
     {
@@ -4241,8 +4242,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13319180579856038,
-      "latency_max_ms": 0.2442089607939124,
+      "latency_mean_ms": 0.12367911403998733,
+      "latency_max_ms": 0.18991692923009396,
       "decisions": 10
     },
     {
@@ -4265,8 +4266,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2545048619675286,
-      "latency_max_ms": 0.4039170453324914,
+      "latency_mean_ms": 0.24417161544346633,
+      "latency_max_ms": 0.3730419557541609,
       "decisions": 34
     },
     {
@@ -4289,8 +4290,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15764070121804252,
-      "latency_max_ms": 0.26700005400925875,
+      "latency_mean_ms": 0.1475417593610473,
+      "latency_max_ms": 0.240708002820611,
       "decisions": 16
     },
     {
@@ -4313,8 +4314,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23727736417920545,
-      "latency_max_ms": 0.35862496588379145,
+      "latency_mean_ms": 0.21960746156624877,
+      "latency_max_ms": 0.3386669559404254,
       "decisions": 26
     },
     {
@@ -4337,8 +4338,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18053192896052048,
-      "latency_max_ms": 0.2276659943163395,
+      "latency_mean_ms": 0.17703524253402764,
+      "latency_max_ms": 0.22962503135204315,
       "decisions": 13
     },
     {
@@ -4361,8 +4362,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13026181009731122,
-      "latency_max_ms": 0.17804093658924103,
+      "latency_mean_ms": 0.12251786288938353,
+      "latency_max_ms": 0.17112493515014648,
       "decisions": 7
     },
     {
@@ -4385,8 +4386,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2902490829930026,
-      "latency_max_ms": 0.5365000106394291,
+      "latency_mean_ms": 0.2815123805974392,
+      "latency_max_ms": 0.555833918042481,
       "decisions": 47
     },
     {
@@ -4409,8 +4410,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1704121500046717,
-      "latency_max_ms": 0.2977079711854458,
+      "latency_mean_ms": 0.16582877530405918,
+      "latency_max_ms": 0.26775000151246786,
       "decisions": 18
     },
     {
@@ -4433,8 +4434,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21175156709634593,
-      "latency_max_ms": 0.30479091219604015,
+      "latency_mean_ms": 0.1990200641254584,
+      "latency_max_ms": 0.3036659909412265,
       "decisions": 27
     },
     {
@@ -4453,13 +4454,13 @@
       "is_draw": false,
       "candidate_placement": 3,
       "points": 2.0,
-      "turns": 71,
+      "turns": 69,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20077870794921182,
-      "latency_max_ms": 0.3827919717878103,
-      "decisions": 32
+      "latency_mean_ms": 0.18709276111856582,
+      "latency_max_ms": 0.2861670218408108,
+      "decisions": 31
     },
     {
       "block": 40,
@@ -4481,8 +4482,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20739387995986774,
-      "latency_max_ms": 0.2875829814001918,
+      "latency_mean_ms": 0.18993929684670136,
+      "latency_max_ms": 0.27900002896785736,
       "decisions": 22
     },
     {
@@ -4505,8 +4506,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20261174982546695,
-      "latency_max_ms": 0.3672919701784849,
+      "latency_mean_ms": 0.18785114350196505,
+      "latency_max_ms": 0.32729096710681915,
       "decisions": 28
     },
     {
@@ -4529,8 +4530,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3064747679194338,
-      "latency_max_ms": 0.5287500098347664,
+      "latency_mean_ms": 0.28028510400633283,
+      "latency_max_ms": 0.4997079959139228,
       "decisions": 38
     },
     {
@@ -4553,8 +4554,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20273608000328144,
-      "latency_max_ms": 0.302292057313025,
+      "latency_mean_ms": 0.1759201598664125,
+      "latency_max_ms": 0.20583299919962883,
       "decisions": 12
     },
     {
@@ -4577,8 +4578,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14978015414354476,
-      "latency_max_ms": 0.21095795091241598,
+      "latency_mean_ms": 0.14565517829561775,
+      "latency_max_ms": 0.23187510669231415,
       "decisions": 11
     },
     {
@@ -4601,8 +4602,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26825676553037975,
-      "latency_max_ms": 0.6902499590069056,
+      "latency_mean_ms": 0.2460987740304581,
+      "latency_max_ms": 0.43712498154491186,
       "decisions": 43
     },
     {
@@ -4625,8 +4626,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28271723339068033,
-      "latency_max_ms": 0.7022090721875429,
+      "latency_mean_ms": 0.27896197279915214,
+      "latency_max_ms": 0.5077079404145479,
       "decisions": 70
     },
     {
@@ -4645,13 +4646,13 @@
       "is_draw": false,
       "candidate_placement": 3,
       "points": 2.0,
-      "turns": 69,
+      "turns": 78,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2038582693785429,
-      "latency_max_ms": 0.3030420048162341,
-      "decisions": 30
+      "latency_mean_ms": 0.20884371931768128,
+      "latency_max_ms": 0.31141703948378563,
+      "decisions": 36
     },
     {
       "block": 42,
@@ -4673,8 +4674,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18387514033487865,
-      "latency_max_ms": 0.29374996665865183,
+      "latency_mean_ms": 0.17705358498330628,
+      "latency_max_ms": 0.23837503977119923,
       "decisions": 7
     },
     {
@@ -4697,8 +4698,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15697650087531656,
-      "latency_max_ms": 0.22883398924022913,
+      "latency_mean_ms": 0.14610399375669658,
+      "latency_max_ms": 0.18687499687075615,
       "decisions": 16
     },
     {
@@ -4721,8 +4722,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16801383915460774,
-      "latency_max_ms": 0.2753329463303089,
+      "latency_mean_ms": 0.1693192817684677,
+      "latency_max_ms": 0.2696249866858125,
       "decisions": 18
     },
     {
@@ -4745,8 +4746,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15310713622186864,
-      "latency_max_ms": 0.2632079413160682,
+      "latency_mean_ms": 0.10261312127113342,
+      "latency_max_ms": 0.19824993796646595,
       "decisions": 7
     },
     {
@@ -4769,8 +4770,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17276397233621943,
-      "latency_max_ms": 0.2311669522896409,
+      "latency_mean_ms": 0.16488898028102186,
+      "latency_max_ms": 0.2668339293450117,
       "decisions": 9
     },
     {
@@ -4793,8 +4794,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1633688641179885,
-      "latency_max_ms": 0.25595794431865215,
+      "latency_mean_ms": 0.14918458847595112,
+      "latency_max_ms": 0.20100001711398363,
       "decisions": 7
     },
     {
@@ -4817,8 +4818,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14006250421516597,
-      "latency_max_ms": 0.2038329839706421,
+      "latency_mean_ms": 0.14095824250640968,
+      "latency_max_ms": 0.21308299619704485,
       "decisions": 12
     },
     {
@@ -4841,8 +4842,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21150487009435892,
-      "latency_max_ms": 0.38708304055035114,
+      "latency_mean_ms": 0.1886939280666411,
+      "latency_max_ms": 0.2637500874698162,
       "decisions": 26
     },
     {
@@ -4865,8 +4866,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24713608313744004,
-      "latency_max_ms": 0.39604108314961195,
+      "latency_mean_ms": 0.22430812609136888,
+      "latency_max_ms": 0.34962501376867294,
       "decisions": 38
     },
     {
@@ -4889,8 +4890,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23341199913476077,
-      "latency_max_ms": 0.3938749432563782,
+      "latency_mean_ms": 0.21836808365252283,
+      "latency_max_ms": 0.3669590223580599,
       "decisions": 36
     },
     {
@@ -4913,8 +4914,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27981323310760436,
-      "latency_max_ms": 0.40849996730685234,
+      "latency_mean_ms": 0.2519783037887128,
+      "latency_max_ms": 0.36937498953193426,
       "decisions": 27
     },
     {
@@ -4937,8 +4938,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18980887993662193,
-      "latency_max_ms": 0.29562495183199644,
+      "latency_mean_ms": 0.18239404413510454,
+      "latency_max_ms": 0.2749999985098839,
       "decisions": 22
     },
     {
@@ -4961,8 +4962,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19616294530746728,
-      "latency_max_ms": 0.34783303271979094,
+      "latency_mean_ms": 0.1914365743489369,
+      "latency_max_ms": 0.33891701605170965,
       "decisions": 23
     },
     {
@@ -4985,8 +4986,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15594342091519917,
-      "latency_max_ms": 0.2728329272940755,
+      "latency_mean_ms": 0.12843777325802616,
+      "latency_max_ms": 0.181750045157969,
       "decisions": 14
     },
     {
@@ -5009,8 +5010,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23408934274422272,
-      "latency_max_ms": 0.31625002156943083,
+      "latency_mean_ms": 0.20534532987290904,
+      "latency_max_ms": 0.2898750826716423,
       "decisions": 21
     },
     {
@@ -5033,8 +5034,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16963483694081122,
-      "latency_max_ms": 0.25699997786432505,
+      "latency_mean_ms": 0.1742563908919692,
+      "latency_max_ms": 0.3100830363109708,
       "decisions": 13
     },
     {
@@ -5057,8 +5058,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26027300266613224,
-      "latency_max_ms": 0.40625000838190317,
+      "latency_mean_ms": 0.23670399818440965,
+      "latency_max_ms": 0.3797499230131507,
       "decisions": 29
     },
     {
@@ -5071,19 +5072,19 @@
       "placements": [
         1,
         0,
-        2,
-        3
+        3,
+        2
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 68,
+      "candidate_placement": 3,
+      "points": 2.0,
+      "turns": 42,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20807442100097737,
-      "latency_max_ms": 0.32879109494388103,
-      "decisions": 33
+      "latency_mean_ms": 0.16054946172516793,
+      "latency_max_ms": 0.22079201880842447,
+      "decisions": 16
     },
     {
       "block": 47,
@@ -5105,8 +5106,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13090500475040504,
-      "latency_max_ms": 0.22899999748915434,
+      "latency_mean_ms": 0.13426202349364758,
+      "latency_max_ms": 0.202000024728477,
       "decisions": 7
     },
     {
@@ -5129,8 +5130,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19364800148953995,
-      "latency_max_ms": 0.21808291785418987,
+      "latency_mean_ms": 0.18500459070007005,
+      "latency_max_ms": 0.25187490973621607,
       "decisions": 9
     },
     {
@@ -5153,8 +5154,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22229996509850025,
-      "latency_max_ms": 0.3029590006917715,
+      "latency_mean_ms": 0.22549311630427837,
+      "latency_max_ms": 0.34262496046721935,
       "decisions": 25
     },
     {
@@ -5177,8 +5178,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2870708001109789,
-      "latency_max_ms": 0.5370000144466758,
+      "latency_mean_ms": 0.2672862555866815,
+      "latency_max_ms": 0.4931250587105751,
       "decisions": 53
     },
     {
@@ -5201,8 +5202,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19751879153773189,
-      "latency_max_ms": 0.28187502175569534,
+      "latency_mean_ms": 0.2045019471552223,
+      "latency_max_ms": 0.30695798341184855,
       "decisions": 20
     },
     {
@@ -5225,8 +5226,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15465267157802978,
-      "latency_max_ms": 0.2032499760389328,
+      "latency_mean_ms": 0.1446988640560044,
+      "latency_max_ms": 0.18124992493540049,
       "decisions": 9
     },
     {
@@ -5249,8 +5250,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20196029799990356,
-      "latency_max_ms": 0.358375022187829,
+      "latency_mean_ms": 0.2336995821679011,
+      "latency_max_ms": 0.5789999850094318,
       "decisions": 24
     },
     {
@@ -5273,8 +5274,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.12847011177135365,
-      "latency_max_ms": 0.2168749924749136,
+      "latency_mean_ms": 0.13817256383065665,
+      "latency_max_ms": 0.19991700537502766,
       "decisions": 7
     },
     {
@@ -5297,8 +5298,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2910783002153039,
-      "latency_max_ms": 0.5309580592438579,
+      "latency_mean_ms": 0.31054248102009296,
+      "latency_max_ms": 0.6940830498933792,
       "decisions": 50
     },
     {
@@ -5321,8 +5322,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21742666805429117,
-      "latency_max_ms": 0.3367500612512231,
+      "latency_mean_ms": 0.24549396974699836,
+      "latency_max_ms": 0.42887497693300247,
       "decisions": 21
     },
     {
@@ -5345,8 +5346,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19496528612863687,
-      "latency_max_ms": 0.2810419537127018,
+      "latency_mean_ms": 0.24227545751879612,
+      "latency_max_ms": 0.49266708083450794,
       "decisions": 18
     },
     {
@@ -5369,8 +5370,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1645876586230265,
-      "latency_max_ms": 0.26483298279345036,
+      "latency_mean_ms": 0.13074996725966534,
+      "latency_max_ms": 0.1848749816417694,
       "decisions": 9
     },
     {
@@ -5393,8 +5394,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23388147383229807,
-      "latency_max_ms": 0.3862089943140745,
+      "latency_mean_ms": 0.2378762474108953,
+      "latency_max_ms": 0.40333298966288567,
       "decisions": 32
     },
     {
@@ -5417,8 +5418,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24844545485644506,
-      "latency_max_ms": 0.4077500198036432,
+      "latency_mean_ms": 0.25082752510006057,
+      "latency_max_ms": 0.3956250147894025,
       "decisions": 29
     },
     {
@@ -5441,8 +5442,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2263100305572152,
-      "latency_max_ms": 0.6099999882280827,
+      "latency_mean_ms": 0.22751997224986553,
+      "latency_max_ms": 0.5253750132396817,
       "decisions": 25
     },
     {
@@ -5465,8 +5466,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20013537723571062,
-      "latency_max_ms": 0.29975001234561205,
+      "latency_mean_ms": 0.18404797301627696,
+      "latency_max_ms": 0.2561659784987569,
       "decisions": 20
     },
     {
@@ -5489,8 +5490,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2038841937772102,
-      "latency_max_ms": 0.27137494180351496,
+      "latency_mean_ms": 0.18350464395350882,
+      "latency_max_ms": 0.2092079957947135,
       "decisions": 9
     },
     {
@@ -5513,8 +5514,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15551193584022777,
-      "latency_max_ms": 0.24408393073827028,
+      "latency_mean_ms": 0.1570059102959931,
+      "latency_max_ms": 0.2673750277608633,
       "decisions": 14
     },
     {
@@ -5537,8 +5538,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2730363317263814,
-      "latency_max_ms": 0.5909589817747474,
+      "latency_mean_ms": 0.2724486910618651,
+      "latency_max_ms": 0.6191249703988433,
       "decisions": 39
     },
     {
@@ -5561,8 +5562,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1826251444237476,
-      "latency_max_ms": 0.33020798582583666,
+      "latency_mean_ms": 0.17500942869281227,
+      "latency_max_ms": 0.32308301888406277,
       "decisions": 22
     },
     {
@@ -5585,8 +5586,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2988502634940921,
-      "latency_max_ms": 0.5840000230818987,
+      "latency_mean_ms": 0.27484678650727945,
+      "latency_max_ms": 0.5092909559607506,
       "decisions": 37
     },
     {
@@ -5609,8 +5610,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1698562758974731,
-      "latency_max_ms": 0.2841659588739276,
+      "latency_mean_ms": 0.18065216136164963,
+      "latency_max_ms": 0.29674998950213194,
       "decisions": 20
     },
     {
@@ -5633,8 +5634,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2148810142119016,
-      "latency_max_ms": 0.28325000312179327,
+      "latency_mean_ms": 0.20836885752422468,
+      "latency_max_ms": 0.2818749053403735,
       "decisions": 7
     },
     {
@@ -5657,8 +5658,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24942232994362712,
-      "latency_max_ms": 0.41149999015033245,
+      "latency_mean_ms": 0.23607240291312337,
+      "latency_max_ms": 0.4011249402537942,
       "decisions": 38
     },
     {
@@ -5681,8 +5682,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21239126141628495,
-      "latency_max_ms": 0.3494999837130308,
+      "latency_mean_ms": 0.20152351657009643,
+      "latency_max_ms": 0.345290987752378,
       "decisions": 23
     },
     {
@@ -5705,8 +5706,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3422607039806969,
-      "latency_max_ms": 0.5893330089747906,
+      "latency_mean_ms": 0.3217076970913419,
+      "latency_max_ms": 0.6183340447023511,
       "decisions": 66
     },
     {
@@ -5729,8 +5730,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2060780971078202,
-      "latency_max_ms": 0.29929191805422306,
+      "latency_mean_ms": 0.1919513694398726,
+      "latency_max_ms": 0.3070420352742076,
       "decisions": 24
     },
     {
@@ -5753,8 +5754,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.42030715443150596,
-      "latency_max_ms": 0.6920830346643925,
+      "latency_mean_ms": 0.37628345917043987,
+      "latency_max_ms": 0.6049589719623327,
       "decisions": 86
     },
     {
@@ -5777,8 +5778,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.31382937777379993,
-      "latency_max_ms": 0.5674579879269004,
+      "latency_mean_ms": 0.3112636877631303,
+      "latency_max_ms": 0.673583010211587,
       "decisions": 64
     },
     {
@@ -5801,8 +5802,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16258359731485444,
-      "latency_max_ms": 0.28070900589227676,
+      "latency_mean_ms": 0.16177225237091383,
+      "latency_max_ms": 0.246166018769145,
       "decisions": 15
     },
     {
@@ -5825,8 +5826,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2033850410953164,
-      "latency_max_ms": 0.33287506084889174,
+      "latency_mean_ms": 0.19419339019805193,
+      "latency_max_ms": 0.3479589940980077,
       "decisions": 25
     },
     {
@@ -5849,8 +5850,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24253470667948324,
-      "latency_max_ms": 0.37879101000726223,
+      "latency_mean_ms": 0.2886513985383014,
+      "latency_max_ms": 0.6642499938607216,
       "decisions": 30
     },
     {
@@ -5873,8 +5874,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1797153672669083,
-      "latency_max_ms": 0.35633298102766275,
+      "latency_mean_ms": 0.1736771761594961,
+      "latency_max_ms": 0.3201670479029417,
       "decisions": 24
     },
     {
@@ -5897,8 +5898,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18417795019393618,
-      "latency_max_ms": 0.30470790807157755,
+      "latency_mean_ms": 0.18023292068392038,
+      "latency_max_ms": 0.26279198937118053,
       "decisions": 22
     },
     {
@@ -5921,8 +5922,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18686385980496803,
-      "latency_max_ms": 0.371999922208488,
+      "latency_mean_ms": 0.16241371631622314,
+      "latency_max_ms": 0.2227920340374112,
       "decisions": 15
     },
     {
@@ -5945,8 +5946,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.12372727294198492,
-      "latency_max_ms": 0.17858401406556368,
+      "latency_mean_ms": 0.1086969224905426,
+      "latency_max_ms": 0.17337501049041748,
       "decisions": 11
     },
     {
@@ -5969,8 +5970,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24554504056435983,
-      "latency_max_ms": 0.43154205195605755,
+      "latency_mean_ms": 0.24112276229503993,
+      "latency_max_ms": 0.45829208102077246,
       "decisions": 37
     },
     {
@@ -5993,8 +5994,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2339819640231629,
-      "latency_max_ms": 0.393416965380311,
+      "latency_mean_ms": 0.21314583718776703,
+      "latency_max_ms": 0.3208749694749713,
       "decisions": 30
     },
     {
@@ -6017,8 +6018,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3207784184875588,
-      "latency_max_ms": 0.5711669800803065,
+      "latency_mean_ms": 0.30030212947167456,
+      "latency_max_ms": 0.5605840124189854,
       "decisions": 60
     },
     {
@@ -6041,8 +6042,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21904514384611198,
-      "latency_max_ms": 0.29250001534819603,
+      "latency_mean_ms": 0.2017639005013431,
+      "latency_max_ms": 0.2620419254526496,
       "decisions": 24
     },
     {
@@ -6065,8 +6066,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16340057158635723,
-      "latency_max_ms": 0.26175007224082947,
+      "latency_mean_ms": 0.15806944833861458,
+      "latency_max_ms": 0.2720420015975833,
       "decisions": 18
     },
     {
@@ -6079,18 +6080,18 @@
       "placements": [
         3,
         1,
-        0,
-        2
+        2,
+        0
       ],
       "is_draw": false,
       "candidate_placement": 2,
       "points": 3.0,
-      "turns": 64,
+      "turns": 75,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28109711905320484,
-      "latency_max_ms": 0.34612498711794615,
+      "latency_mean_ms": 0.24500839256991946,
+      "latency_max_ms": 0.3267499851062894,
       "decisions": 15
     },
     {
@@ -6113,8 +6114,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15808030730113387,
-      "latency_max_ms": 0.22020796313881874,
+      "latency_mean_ms": 0.14794637016685946,
+      "latency_max_ms": 0.20579108968377113,
       "decisions": 14
     },
     {
@@ -6137,8 +6138,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1634773586622693,
-      "latency_max_ms": 0.22604200057685375,
+      "latency_mean_ms": 0.14468166045844555,
+      "latency_max_ms": 0.23549993056803942,
       "decisions": 11
     },
     {
@@ -6161,8 +6162,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2076491281124098,
-      "latency_max_ms": 0.2857919316738844,
+      "latency_mean_ms": 0.17447601671197585,
+      "latency_max_ms": 0.23754197172820568,
       "decisions": 7
     },
     {
@@ -6185,8 +6186,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1468987071088382,
-      "latency_max_ms": 0.21633307915180922,
+      "latency_mean_ms": 0.1357381365128926,
+      "latency_max_ms": 0.21712493617087603,
       "decisions": 7
     },
     {
@@ -6209,8 +6210,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1356845854648522,
-      "latency_max_ms": 0.2029590541496873,
+      "latency_mean_ms": 0.13091067583965404,
+      "latency_max_ms": 0.19112497102469206,
       "decisions": 7
     },
     {
@@ -6233,8 +6234,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2540545732093354,
-      "latency_max_ms": 0.38566708099097013,
+      "latency_mean_ms": 0.2319504107747759,
+      "latency_max_ms": 0.3557500895112753,
       "decisions": 42
     },
     {
@@ -6257,8 +6258,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19108936456697329,
-      "latency_max_ms": 0.2655420685186982,
+      "latency_mean_ms": 0.16843450222430484,
+      "latency_max_ms": 0.2422920661047101,
       "decisions": 14
     },
     {
@@ -6281,8 +6282,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27592479859271807,
-      "latency_max_ms": 0.6083749467507005,
+      "latency_mean_ms": 0.24453474583828613,
+      "latency_max_ms": 0.5435000639408827,
       "decisions": 36
     },
     {
@@ -6305,8 +6306,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19905878633091395,
-      "latency_max_ms": 0.29933301266282797,
+      "latency_mean_ms": 0.1813827812756327,
+      "latency_max_ms": 0.2594590187072754,
       "decisions": 22
     },
     {
@@ -6329,8 +6330,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20252778281078296,
-      "latency_max_ms": 0.34612498711794615,
+      "latency_mean_ms": 0.18364669651620916,
+      "latency_max_ms": 0.3053749678656459,
       "decisions": 27
     },
     {
@@ -6353,8 +6354,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.31965813536386367,
-      "latency_max_ms": 0.8052500197663903,
+      "latency_mean_ms": 0.29649713147684176,
+      "latency_max_ms": 0.4837500164285302,
       "decisions": 59
     },
     {
@@ -6377,8 +6378,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.356743484130734,
-      "latency_max_ms": 0.6394999800249934,
+      "latency_mean_ms": 0.32757634792912316,
+      "latency_max_ms": 0.7146669086068869,
       "decisions": 77
     },
     {
@@ -6401,8 +6402,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15320494033706686,
-      "latency_max_ms": 0.278000021353364,
+      "latency_mean_ms": 0.14078826643526554,
+      "latency_max_ms": 0.1865000231191516,
       "decisions": 12
     },
     {
@@ -6425,8 +6426,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15040670576341011,
-      "latency_max_ms": 0.20754197612404823,
+      "latency_mean_ms": 0.13975252616493142,
+      "latency_max_ms": 0.18637499306350946,
       "decisions": 17
     },
     {
@@ -6449,8 +6450,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20316971215204552,
-      "latency_max_ms": 0.26029208675026894,
+      "latency_mean_ms": 0.18436199304862663,
+      "latency_max_ms": 0.23958401288837194,
       "decisions": 13
     },
     {
@@ -6461,21 +6462,21 @@
       "candidate_seat": 1,
       "opponents": "heuristic",
       "placements": [
-        2,
+        3,
         0,
-        1,
-        3
+        2,
+        1
       ],
       "is_draw": false,
-      "candidate_placement": 3,
-      "points": 2.0,
-      "turns": 81,
+      "candidate_placement": 4,
+      "points": 1.0,
+      "turns": 110,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22272836347972907,
-      "latency_max_ms": 0.35254203248769045,
-      "decisions": 27
+      "latency_mean_ms": 0.2572588185130647,
+      "latency_max_ms": 0.4885410889983177,
+      "decisions": 33
     },
     {
       "block": 61,
@@ -6497,8 +6498,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1442453358322382,
-      "latency_max_ms": 0.22050004918128252,
+      "latency_mean_ms": 0.15100911777052614,
+      "latency_max_ms": 0.2644160995259881,
       "decisions": 9
     },
     {
@@ -6521,8 +6522,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.31270215585522476,
-      "latency_max_ms": 0.545040937140584,
+      "latency_mean_ms": 0.29784089649004525,
+      "latency_max_ms": 0.5246669752523303,
       "decisions": 61
     },
     {
@@ -6545,8 +6546,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2499675326463249,
-      "latency_max_ms": 0.5882920231670141,
+      "latency_mean_ms": 0.22923051017440027,
+      "latency_max_ms": 0.4997910000383854,
       "decisions": 45
     },
     {
@@ -6569,8 +6570,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17606551271109355,
-      "latency_max_ms": 0.2630420494824648,
+      "latency_mean_ms": 0.16622815192455337,
+      "latency_max_ms": 0.2446670550853014,
       "decisions": 21
     },
     {
@@ -6589,13 +6590,13 @@
       "is_draw": false,
       "candidate_placement": 2,
       "points": 3.0,
-      "turns": 90,
+      "turns": 71,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20554948908587298,
-      "latency_max_ms": 0.281583983451128,
-      "decisions": 21
+      "latency_mean_ms": 0.18462503794580698,
+      "latency_max_ms": 0.2721670316532254,
+      "decisions": 19
     },
     {
       "block": 62,
@@ -6617,8 +6618,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2971972649296125,
-      "latency_max_ms": 0.6143749924376607,
+      "latency_mean_ms": 0.2709685152189599,
+      "latency_max_ms": 0.5288750398904085,
       "decisions": 45
     },
     {
@@ -6641,8 +6642,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24900274972120923,
-      "latency_max_ms": 0.3713330952450633,
+      "latency_mean_ms": 0.2203208898815016,
+      "latency_max_ms": 0.34866691567003727,
       "decisions": 30
     },
     {
@@ -6665,8 +6666,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15646660467609763,
-      "latency_max_ms": 0.22579100914299488,
+      "latency_mean_ms": 0.14223759062588215,
+      "latency_max_ms": 0.18870900385081768,
       "decisions": 10
     },
     {
@@ -6689,8 +6690,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2493669556814336,
-      "latency_max_ms": 0.4038750194013119,
+      "latency_mean_ms": 0.23606048911930094,
+      "latency_max_ms": 0.3769160248339176,
       "decisions": 31
     },
     {
@@ -6713,8 +6714,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15778844961180136,
-      "latency_max_ms": 0.20112493075430393,
+      "latency_mean_ms": 0.14673730430121606,
+      "latency_max_ms": 0.18679199274629354,
       "decisions": 13
     },
     {
@@ -6737,8 +6738,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22774867658667705,
-      "latency_max_ms": 0.39787497371435165,
+      "latency_mean_ms": 0.20343250841559732,
+      "latency_max_ms": 0.34670799504965544,
       "decisions": 34
     },
     {
@@ -6761,8 +6762,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20204174506943673,
-      "latency_max_ms": 0.31037500593811274,
+      "latency_mean_ms": 0.1839514928481852,
+      "latency_max_ms": 0.2489170292392373,
       "decisions": 24
     },
     {
@@ -6785,8 +6786,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2462975847135697,
-      "latency_max_ms": 0.31224999111145735,
+      "latency_mean_ms": 0.2044583171872156,
+      "latency_max_ms": 0.24016702082008123,
       "decisions": 7
     },
     {
@@ -6809,8 +6810,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23953727414381915,
-      "latency_max_ms": 0.365916988812387,
+      "latency_mean_ms": 0.2121480045326311,
+      "latency_max_ms": 0.3415419487282634,
       "decisions": 29
     },
     {
@@ -6833,8 +6834,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28398125657751677,
-      "latency_max_ms": 0.5024580750614405,
+      "latency_mean_ms": 0.25724329339760926,
+      "latency_max_ms": 0.4289579810574651,
       "decisions": 31
     },
     {
@@ -6857,8 +6858,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2419151052639916,
-      "latency_max_ms": 0.4053330048918724,
+      "latency_mean_ms": 0.20812080113281464,
+      "latency_max_ms": 0.32124994322657585,
       "decisions": 29
     },
     {
@@ -6881,8 +6882,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24393094112960303,
-      "latency_max_ms": 0.4468330880627036,
+      "latency_mean_ms": 0.21737803443812018,
+      "latency_max_ms": 0.3938750596717,
       "decisions": 41
     },
     {
@@ -6905,8 +6906,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1875704328995198,
-      "latency_max_ms": 0.3030420048162341,
+      "latency_mean_ms": 0.14253642439143732,
+      "latency_max_ms": 0.2078750403597951,
       "decisions": 16
     },
     {
@@ -6929,8 +6930,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16570819372480566,
-      "latency_max_ms": 0.30700000934302807,
+      "latency_mean_ms": 0.14067044354636563,
+      "latency_max_ms": 0.21683296654373407,
       "decisions": 11
     },
     {
@@ -6953,8 +6954,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27122219594625324,
-      "latency_max_ms": 0.49004098400473595,
+      "latency_mean_ms": 0.22129065548189175,
+      "latency_max_ms": 0.328624970279634,
       "decisions": 39
     },
     {
@@ -6977,8 +6978,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21899807986549358,
-      "latency_max_ms": 0.36087504122406244,
+      "latency_mean_ms": 0.18076908732341096,
+      "latency_max_ms": 0.26412506122142076,
       "decisions": 22
     },
     {
@@ -7001,8 +7002,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17549326079652497,
-      "latency_max_ms": 0.2847079886123538,
+      "latency_mean_ms": 0.1717456800274943,
+      "latency_max_ms": 0.28212496545165777,
       "decisions": 19
     },
     {
@@ -7025,8 +7026,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27763076812132365,
-      "latency_max_ms": 0.49416697584092617,
+      "latency_mean_ms": 0.24425814303362534,
+      "latency_max_ms": 0.4384169587865472,
       "decisions": 36
     },
     {
@@ -7049,8 +7050,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17432692962197155,
-      "latency_max_ms": 0.2615000121295452,
+      "latency_mean_ms": 0.1509518613322423,
+      "latency_max_ms": 0.22783293388783932,
       "decisions": 13
     },
     {
@@ -7073,8 +7074,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.276696719487922,
-      "latency_max_ms": 0.5110829370096326,
+      "latency_mean_ms": 0.23675576085224748,
+      "latency_max_ms": 0.4179159877821803,
       "decisions": 36
     },
     {
@@ -7097,8 +7098,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17474067216325137,
-      "latency_max_ms": 0.34608307760208845,
+      "latency_mean_ms": 0.1574836529066993,
+      "latency_max_ms": 0.24399999529123306,
       "decisions": 18
     },
     {
@@ -7109,21 +7110,21 @@
       "candidate_seat": 0,
       "opponents": "heuristic",
       "placements": [
-        0,
+        2,
         1,
         3,
-        2
+        0
       ],
       "is_draw": false,
-      "candidate_placement": 1,
-      "points": 5.0,
-      "turns": 105,
+      "candidate_placement": 4,
+      "points": 1.0,
+      "turns": 137,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22466672288084572,
-      "latency_max_ms": 0.36874995566904545,
-      "decisions": 22
+      "latency_mean_ms": 0.28861299565784176,
+      "latency_max_ms": 0.5394159816205502,
+      "decisions": 49
     },
     {
       "block": 68,
@@ -7145,8 +7146,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15693733197016022,
-      "latency_max_ms": 0.23445801343768835,
+      "latency_mean_ms": 0.14182289790672561,
+      "latency_max_ms": 0.20204100292176008,
       "decisions": 12
     },
     {
@@ -7169,8 +7170,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1875208254205063,
-      "latency_max_ms": 0.2578339772298932,
+      "latency_mean_ms": 0.1676433312240988,
+      "latency_max_ms": 0.22608309518545866,
       "decisions": 16
     },
     {
@@ -7193,8 +7194,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21272627470482672,
-      "latency_max_ms": 0.26879203505814075,
+      "latency_mean_ms": 0.2066367555276624,
+      "latency_max_ms": 0.2506669843569398,
       "decisions": 14
     },
     {
@@ -7217,8 +7218,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1520694543917974,
-      "latency_max_ms": 0.24229101836681366,
+      "latency_mean_ms": 0.1304535609152582,
+      "latency_max_ms": 0.2009579911828041,
       "decisions": 9
     },
     {
@@ -7241,8 +7242,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2003166126087308,
-      "latency_max_ms": 0.25412498507648706,
+      "latency_mean_ms": 0.19159161020070314,
+      "latency_max_ms": 0.29095797799527645,
       "decisions": 10
     },
     {
@@ -7265,8 +7266,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20054909068026713,
-      "latency_max_ms": 0.3333330387249589,
+      "latency_mean_ms": 0.18035275362698094,
+      "latency_max_ms": 0.31162507366389036,
       "decisions": 28
     },
     {
@@ -7289,8 +7290,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.25158794079389835,
-      "latency_max_ms": 0.38724998012185097,
+      "latency_mean_ms": 0.23111941085921392,
+      "latency_max_ms": 0.3602919168770313,
       "decisions": 45
     },
     {
@@ -7313,8 +7314,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.4470294863210026,
-      "latency_max_ms": 1.0603750124573708,
+      "latency_mean_ms": 0.407369922375284,
+      "latency_max_ms": 0.7683750009164214,
       "decisions": 83
     },
     {
@@ -7337,8 +7338,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2473301898974639,
-      "latency_max_ms": 0.3487920621410012,
+      "latency_mean_ms": 0.21997119676178464,
+      "latency_max_ms": 0.31887495424598455,
       "decisions": 26
     },
     {
@@ -7361,8 +7362,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24319337847243463,
-      "latency_max_ms": 0.3938749432563782,
+      "latency_mean_ms": 0.2262991204458688,
+      "latency_max_ms": 0.4397500306367874,
       "decisions": 28
     },
     {
@@ -7385,8 +7386,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2754564518995938,
-      "latency_max_ms": 0.5609580548480153,
+      "latency_mean_ms": 0.25686014920384403,
+      "latency_max_ms": 0.5147920455783606,
       "decisions": 42
     },
     {
@@ -7409,8 +7410,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20232223783080516,
-      "latency_max_ms": 0.27074990794062614,
+      "latency_mean_ms": 0.1967805560286108,
+      "latency_max_ms": 0.26033399626612663,
       "decisions": 19
     },
     {
@@ -7433,8 +7434,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18796416199100868,
-      "latency_max_ms": 0.2340000355616212,
+      "latency_mean_ms": 0.17089870691831624,
+      "latency_max_ms": 0.22137491032481194,
       "decisions": 7
     },
     {
@@ -7457,8 +7458,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18068046774715185,
-      "latency_max_ms": 0.25512499269098043,
+      "latency_mean_ms": 0.16308327515920004,
+      "latency_max_ms": 0.27304107788950205,
       "decisions": 15
     },
     {
@@ -7481,8 +7482,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24119735462591052,
-      "latency_max_ms": 0.4169589374214411,
+      "latency_mean_ms": 0.21050817525500187,
+      "latency_max_ms": 0.38520805537700653,
       "decisions": 46
     },
     {
@@ -7505,8 +7506,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1785509003740218,
-      "latency_max_ms": 0.23441703524440527,
+      "latency_mean_ms": 0.16214349307119846,
+      "latency_max_ms": 0.22204197011888027,
       "decisions": 18
     },
     {
@@ -7529,8 +7530,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17207019845955074,
-      "latency_max_ms": 0.23341597989201546,
+      "latency_mean_ms": 0.16721868450986221,
+      "latency_max_ms": 0.21595810540020466,
       "decisions": 16
     },
     {
@@ -7553,8 +7554,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17396968641233715,
-      "latency_max_ms": 0.2816250780597329,
+      "latency_mean_ms": 0.17030094750225544,
+      "latency_max_ms": 0.2645000349730253,
       "decisions": 22
     },
     {
@@ -7566,20 +7567,20 @@
       "opponents": "heuristic",
       "placements": [
         2,
+        1,
         3,
-        0,
-        1
+        0
       ],
       "is_draw": false,
-      "candidate_placement": 2,
-      "points": 3.0,
-      "turns": 53,
+      "candidate_placement": 3,
+      "points": 2.0,
+      "turns": 88,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17357007163809612,
-      "latency_max_ms": 0.232374994084239,
-      "decisions": 16
+      "latency_mean_ms": 0.22092392609920353,
+      "latency_max_ms": 0.3565410152077675,
+      "decisions": 40
     },
     {
       "block": 73,
@@ -7601,8 +7602,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.33450824683349506,
-      "latency_max_ms": 0.6121250335127115,
+      "latency_mean_ms": 0.305641314708719,
+      "latency_max_ms": 0.5385000258684158,
       "decisions": 51
     },
     {
@@ -7625,8 +7626,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20455973156328713,
-      "latency_max_ms": 0.25745807215571404,
+      "latency_mean_ms": 0.1832498570105859,
+      "latency_max_ms": 0.24316692724823952,
       "decisions": 7
     },
     {
@@ -7649,8 +7650,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20109954574662778,
-      "latency_max_ms": 0.301457941532135,
+      "latency_mean_ms": 0.18687726696953177,
+      "latency_max_ms": 0.2619579900056124,
       "decisions": 18
     },
     {
@@ -7673,8 +7674,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21816846793112546,
-      "latency_max_ms": 0.3690000157803297,
+      "latency_mean_ms": 0.17999266476734826,
+      "latency_max_ms": 0.32225006725639105,
       "decisions": 23
     },
     {
@@ -7697,8 +7698,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15289578420509184,
-      "latency_max_ms": 0.2202501054853201,
+      "latency_mean_ms": 0.14330949800621187,
+      "latency_max_ms": 0.1960420049726963,
       "decisions": 14
     },
     {
@@ -7721,8 +7722,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2516069688607712,
-      "latency_max_ms": 0.4164589336141944,
+      "latency_mean_ms": 0.22457766258535353,
+      "latency_max_ms": 0.3793329233303666,
       "decisions": 37
     },
     {
@@ -7745,8 +7746,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19269446945852706,
-      "latency_max_ms": 0.22887508384883404,
+      "latency_mean_ms": 0.16173614292509028,
+      "latency_max_ms": 0.22183300461620092,
       "decisions": 9
     },
     {
@@ -7769,8 +7770,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.292137931947681,
-      "latency_max_ms": 0.4687919281423092,
+      "latency_mean_ms": 0.2669962377033451,
+      "latency_max_ms": 0.4504589596763253,
       "decisions": 55
     },
     {
@@ -7793,8 +7794,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22147180553635254,
-      "latency_max_ms": 0.3859590506181121,
+      "latency_mean_ms": 0.2124252325088224,
+      "latency_max_ms": 0.3672919701784849,
       "decisions": 34
     },
     {
@@ -7817,8 +7818,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.32422293876406066,
-      "latency_max_ms": 0.6210000719875097,
+      "latency_mean_ms": 0.28399811776051687,
+      "latency_max_ms": 0.5083750002086163,
       "decisions": 43
     },
     {
@@ -7841,8 +7842,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.241539476869198,
-      "latency_max_ms": 0.39487495087087154,
+      "latency_mean_ms": 0.22280352333417305,
+      "latency_max_ms": 0.5252909613773227,
       "decisions": 39
     },
     {
@@ -7865,8 +7866,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2238180451585274,
-      "latency_max_ms": 0.31758390832692385,
+      "latency_mean_ms": 0.19371269368811658,
+      "latency_max_ms": 0.29150000773370266,
       "decisions": 19
     },
     {
@@ -7889,8 +7890,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14808720020069316,
-      "latency_max_ms": 0.26883394457399845,
+      "latency_mean_ms": 0.1333184667270292,
+      "latency_max_ms": 0.21816696971654892,
       "decisions": 11
     },
     {
@@ -7913,8 +7914,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.25188384876985637,
-      "latency_max_ms": 0.4378330195322633,
+      "latency_mean_ms": 0.2208274880623711,
+      "latency_max_ms": 0.33599999733269215,
       "decisions": 28
     },
     {
@@ -7937,8 +7938,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1770520854430894,
-      "latency_max_ms": 0.24983298499137163,
+      "latency_mean_ms": 0.15645468374714255,
+      "latency_max_ms": 0.21170801483094692,
       "decisions": 12
     },
     {
@@ -7961,8 +7962,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2783957215097661,
-      "latency_max_ms": 0.4194580251350999,
+      "latency_mean_ms": 0.2428590490196187,
+      "latency_max_ms": 0.36633305717259645,
       "decisions": 26
     },
     {
@@ -7985,8 +7986,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18839781511236323,
-      "latency_max_ms": 0.29095797799527645,
+      "latency_mean_ms": 0.17056817358190363,
+      "latency_max_ms": 0.24737499188631773,
       "decisions": 11
     },
     {
@@ -8009,8 +8010,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18977862782776356,
-      "latency_max_ms": 0.30387495644390583,
+      "latency_mean_ms": 0.17434360779589042,
+      "latency_max_ms": 0.26358303148299456,
       "decisions": 16
     },
     {
@@ -8033,8 +8034,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3067523325120823,
-      "latency_max_ms": 0.4783329786732793,
+      "latency_mean_ms": 0.283101783780795,
+      "latency_max_ms": 0.4417090676724911,
       "decisions": 36
     },
     {
@@ -8057,8 +8058,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1825259969336912,
-      "latency_max_ms": 0.3066669451072812,
+      "latency_mean_ms": 0.16598450747551396,
+      "latency_max_ms": 0.2594590187072754,
       "decisions": 16
     },
     {
@@ -8081,8 +8082,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1527887153705316,
-      "latency_max_ms": 0.21395902149379253,
+      "latency_mean_ms": 0.1472501317039132,
+      "latency_max_ms": 0.19258400425314903,
       "decisions": 14
     },
     {
@@ -8105,8 +8106,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2637180732563138,
-      "latency_max_ms": 0.30712492298334837,
+      "latency_mean_ms": 0.23596778583641237,
+      "latency_max_ms": 0.2846670104190707,
       "decisions": 13
     },
     {
@@ -8129,8 +8130,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1954346551515517,
-      "latency_max_ms": 0.3815420204773545,
+      "latency_mean_ms": 0.1656050860349621,
+      "latency_max_ms": 0.2690000692382455,
       "decisions": 21
     },
     {
@@ -8153,8 +8154,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18126920510369998,
-      "latency_max_ms": 0.24208403192460537,
+      "latency_mean_ms": 0.16291975043714046,
+      "latency_max_ms": 0.23970799520611763,
       "decisions": 13
     },
     {
@@ -8177,8 +8178,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2593773274889423,
-      "latency_max_ms": 0.4128339933231473,
+      "latency_mean_ms": 0.2310103898505784,
+      "latency_max_ms": 0.36987499333918095,
       "decisions": 36
     },
     {
@@ -8201,8 +8202,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18477576892249858,
-      "latency_max_ms": 0.235249986872077,
+      "latency_mean_ms": 0.1754647640224833,
+      "latency_max_ms": 0.22012495901435614,
       "decisions": 13
     },
     {
@@ -8225,8 +8226,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19407547855128846,
-      "latency_max_ms": 0.2723749494180083,
+      "latency_mean_ms": 0.17646636946925096,
+      "latency_max_ms": 0.24512491654604673,
       "decisions": 21
     },
     {
@@ -8249,8 +8250,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26670293206529266,
-      "latency_max_ms": 0.3987499512732029,
+      "latency_mean_ms": 0.23596509990672912,
+      "latency_max_ms": 0.38537499494850636,
       "decisions": 31
     },
     {
@@ -8273,8 +8274,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1801587086880491,
-      "latency_max_ms": 0.3267499851062894,
+      "latency_mean_ms": 0.1751567580781522,
+      "latency_max_ms": 0.30420790426433086,
       "decisions": 21
     },
     {
@@ -8297,8 +8298,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.30023010154052276,
-      "latency_max_ms": 0.49704196862876415,
+      "latency_mean_ms": 0.2726439776344468,
+      "latency_max_ms": 0.45587506610900164,
       "decisions": 46
     },
     {
@@ -8321,8 +8322,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.26861938484315134,
-      "latency_max_ms": 0.38929202128201723,
+      "latency_mean_ms": 0.24644932332071096,
+      "latency_max_ms": 0.38195797242224216,
       "decisions": 37
     },
     {
@@ -8345,8 +8346,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17981231940211728,
-      "latency_max_ms": 0.23554102517664433,
+      "latency_mean_ms": 0.1625625736778602,
+      "latency_max_ms": 0.21487497724592686,
       "decisions": 16
     },
     {
@@ -8369,8 +8370,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1386401920833371,
-      "latency_max_ms": 0.19108306150883436,
+      "latency_mean_ms": 0.13278023636137898,
+      "latency_max_ms": 0.1759999431669712,
       "decisions": 11
     },
     {
@@ -8393,8 +8394,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2266302763018757,
-      "latency_max_ms": 0.3147500101476908,
+      "latency_mean_ms": 0.20487506117206067,
+      "latency_max_ms": 0.2726670354604721,
       "decisions": 16
     },
     {
@@ -8417,8 +8418,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2309612308939298,
-      "latency_max_ms": 0.3637500340119004,
+      "latency_mean_ms": 0.21494434137518206,
+      "latency_max_ms": 0.338749960064888,
       "decisions": 30
     },
     {
@@ -8441,8 +8442,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20050745557195374,
-      "latency_max_ms": 0.35933300387114286,
+      "latency_mean_ms": 0.18366379247579193,
+      "latency_max_ms": 0.3414170350879431,
       "decisions": 28
     },
     {
@@ -8465,8 +8466,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23710974986015848,
-      "latency_max_ms": 0.49412494990974665,
+      "latency_mean_ms": 0.2086123585644545,
+      "latency_max_ms": 0.383291975595057,
       "decisions": 33
     },
     {
@@ -8489,8 +8490,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.37287083834829465,
-      "latency_max_ms": 0.6127499509602785,
+      "latency_mean_ms": 0.32629986608427175,
+      "latency_max_ms": 0.5531249335035682,
       "decisions": 71
     },
     {
@@ -8501,21 +8502,21 @@
       "candidate_seat": 2,
       "opponents": "heuristic",
       "placements": [
-        1,
-        3,
         0,
+        3,
+        1,
         2
       ],
       "is_draw": false,
       "candidate_placement": 4,
       "points": 1.0,
-      "turns": 170,
+      "turns": 82,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3548661313418831,
-      "latency_max_ms": 0.6870419019833207,
-      "decisions": 70
+      "latency_mean_ms": 0.1956334376397232,
+      "latency_max_ms": 0.31995901372283697,
+      "decisions": 30
     },
     {
       "block": 82,
@@ -8537,8 +8538,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1963059677599141,
-      "latency_max_ms": 0.36329205613583326,
+      "latency_mean_ms": 0.16211684291752487,
+      "latency_max_ms": 0.2596250269562006,
       "decisions": 26
     },
     {
@@ -8561,8 +8562,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17221815263231596,
-      "latency_max_ms": 0.3002079902216792,
+      "latency_mean_ms": 0.15944644941815309,
+      "latency_max_ms": 0.2592080272734165,
       "decisions": 21
     },
     {
@@ -8585,8 +8586,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24451116332784295,
-      "latency_max_ms": 0.41045795660465956,
+      "latency_mean_ms": 0.19774027168750763,
+      "latency_max_ms": 0.32291701063513756,
       "decisions": 30
     },
     {
@@ -8609,8 +8610,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14472027708377158,
-      "latency_max_ms": 0.20191690418869257,
+      "latency_mean_ms": 0.13325027456240995,
+      "latency_max_ms": 0.17445895355194807,
       "decisions": 7
     },
     {
@@ -8633,8 +8634,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2561901967662076,
-      "latency_max_ms": 0.4183331038802862,
+      "latency_mean_ms": 0.2392430091276765,
+      "latency_max_ms": 0.3867500927299261,
       "decisions": 30
     },
     {
@@ -8657,8 +8658,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2932959929845917,
-      "latency_max_ms": 0.5081669660285115,
+      "latency_mean_ms": 0.2672890041139908,
+      "latency_max_ms": 0.47970807645469904,
       "decisions": 48
     },
     {
@@ -8681,8 +8682,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15461790220191082,
-      "latency_max_ms": 0.23029092699289322,
+      "latency_mean_ms": 0.14688541220190623,
+      "latency_max_ms": 0.22154091857373714,
       "decisions": 12
     },
     {
@@ -8705,8 +8706,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2502398846414069,
-      "latency_max_ms": 0.38654194213449955,
+      "latency_mean_ms": 0.22895824854615432,
+      "latency_max_ms": 0.34775002859532833,
       "decisions": 29
     },
     {
@@ -8729,8 +8730,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.171053855280791,
-      "latency_max_ms": 0.3189590061083436,
+      "latency_mean_ms": 0.1275358788136925,
+      "latency_max_ms": 0.18808396998792887,
       "decisions": 7
     },
     {
@@ -8753,8 +8754,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.194454533894631,
-      "latency_max_ms": 0.2668329980224371,
+      "latency_mean_ms": 0.17116653775288299,
+      "latency_max_ms": 0.2102919388562441,
       "decisions": 11
     },
     {
@@ -8777,8 +8778,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3335843509477046,
-      "latency_max_ms": 0.6153750000521541,
+      "latency_mean_ms": 0.29614708231141174,
+      "latency_max_ms": 0.517625012435019,
       "decisions": 45
     },
     {
@@ -8801,8 +8802,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17040052737754124,
-      "latency_max_ms": 0.25637506041675806,
+      "latency_mean_ms": 0.15175638075631398,
+      "latency_max_ms": 0.21841598208993673,
       "decisions": 13
     },
     {
@@ -8825,8 +8826,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14966386204053247,
-      "latency_max_ms": 0.21212489809840918,
+      "latency_mean_ms": 0.14612813746290548,
+      "latency_max_ms": 0.21445902530103922,
       "decisions": 14
     },
     {
@@ -8849,8 +8850,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18482141396296875,
-      "latency_max_ms": 0.27962494641542435,
+      "latency_mean_ms": 0.1599760726094246,
+      "latency_max_ms": 0.25699997786432505,
       "decisions": 21
     },
     {
@@ -8873,8 +8874,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.408988258098824,
-      "latency_max_ms": 0.7447920506820083,
+      "latency_mean_ms": 0.35398253729861034,
+      "latency_max_ms": 0.5974170053377748,
       "decisions": 57
     },
     {
@@ -8897,8 +8898,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2535574509435006,
-      "latency_max_ms": 0.42454199865460396,
+      "latency_mean_ms": 0.2315303254117434,
+      "latency_max_ms": 0.39825006388127804,
       "decisions": 37
     },
     {
@@ -8921,8 +8922,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14403585477599076,
-      "latency_max_ms": 0.21370896138250828,
+      "latency_mean_ms": 0.1319165707432798,
+      "latency_max_ms": 0.19279203843325377,
       "decisions": 7
     },
     {
@@ -8945,8 +8946,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22310173303327138,
-      "latency_max_ms": 0.3867920022457838,
+      "latency_mean_ms": 0.21316900657599464,
+      "latency_max_ms": 0.45375002082437277,
       "decisions": 34
     },
     {
@@ -8969,8 +8970,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16095838509500027,
-      "latency_max_ms": 0.3322500269860029,
+      "latency_mean_ms": 0.1444485432539995,
+      "latency_max_ms": 0.21854101214557886,
       "decisions": 13
     },
     {
@@ -8983,19 +8984,19 @@
       "placements": [
         1,
         0,
-        3,
-        2
+        2,
+        3
       ],
       "is_draw": false,
-      "candidate_placement": 4,
-      "points": 1.0,
-      "turns": 58,
+      "candidate_placement": 3,
+      "points": 2.0,
+      "turns": 96,
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20039117144834664,
-      "latency_max_ms": 0.3414170350879431,
-      "decisions": 18
+      "latency_mean_ms": 0.23640403135990104,
+      "latency_max_ms": 0.3428340423852205,
+      "decisions": 36
     },
     {
       "block": 87,
@@ -9017,8 +9018,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2268152594616687,
-      "latency_max_ms": 0.3932500258088112,
+      "latency_mean_ms": 0.2103693487525389,
+      "latency_max_ms": 0.3727079601958394,
       "decisions": 37
     },
     {
@@ -9041,8 +9042,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15233933559751936,
-      "latency_max_ms": 0.23554195649921894,
+      "latency_mean_ms": 0.13643148122355342,
+      "latency_max_ms": 0.1789579400792718,
       "decisions": 14
     },
     {
@@ -9065,8 +9066,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20160417770966887,
-      "latency_max_ms": 0.2836249768733978,
+      "latency_mean_ms": 0.16558320494368672,
+      "latency_max_ms": 0.25399995502084494,
       "decisions": 10
     },
     {
@@ -9089,8 +9090,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14160256474637067,
-      "latency_max_ms": 0.17933303024619818,
+      "latency_mean_ms": 0.13691330185303321,
+      "latency_max_ms": 0.1772909890860319,
       "decisions": 13
     },
     {
@@ -9113,8 +9114,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13518399403740963,
-      "latency_max_ms": 0.206666998565197,
+      "latency_mean_ms": 0.13228141081829867,
+      "latency_max_ms": 0.196542008779943,
       "decisions": 12
     },
     {
@@ -9137,8 +9138,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19818150238799198,
-      "latency_max_ms": 0.27345807757228613,
+      "latency_mean_ms": 0.18116955678643926,
+      "latency_max_ms": 0.24316704366356134,
       "decisions": 14
     },
     {
@@ -9161,8 +9162,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23084675757995535,
-      "latency_max_ms": 0.35262503661215305,
+      "latency_mean_ms": 0.20313457841233862,
+      "latency_max_ms": 0.3208749694749713,
       "decisions": 31
     },
     {
@@ -9185,8 +9186,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22510591555725443,
-      "latency_max_ms": 0.3540830221027136,
+      "latency_mean_ms": 0.19620441492985594,
+      "latency_max_ms": 0.306915957480669,
       "decisions": 22
     },
     {
@@ -9209,8 +9210,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.16950583085417747,
-      "latency_max_ms": 0.26704103220254183,
+      "latency_mean_ms": 0.15381542367062398,
+      "latency_max_ms": 0.21041708532720804,
       "decisions": 7
     },
     {
@@ -9233,8 +9234,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19302474490056434,
-      "latency_max_ms": 0.31762500293552876,
+      "latency_mean_ms": 0.15465286560356617,
+      "latency_max_ms": 0.21879200357943773,
       "decisions": 15
     },
     {
@@ -9257,8 +9258,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2615763184924921,
-      "latency_max_ms": 0.4148329608142376,
+      "latency_mean_ms": 0.2332278061658144,
+      "latency_max_ms": 0.352208036929369,
       "decisions": 30
     },
     {
@@ -9281,8 +9282,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3097115594965334,
-      "latency_max_ms": 0.5126660689711571,
+      "latency_mean_ms": 0.2832620677788957,
+      "latency_max_ms": 0.5604999605566263,
       "decisions": 52
     },
     {
@@ -9305,8 +9306,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21650634589605033,
-      "latency_max_ms": 0.3281249664723873,
+      "latency_mean_ms": 0.20164179732091725,
+      "latency_max_ms": 0.32333401031792164,
       "decisions": 20
     },
     {
@@ -9329,8 +9330,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19371028923030412,
-      "latency_max_ms": 0.335542019456625,
+      "latency_mean_ms": 0.1845813323078411,
+      "latency_max_ms": 0.28549996204674244,
       "decisions": 21
     },
     {
@@ -9353,8 +9354,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17465898682447997,
-      "latency_max_ms": 0.23929099552333355,
+      "latency_mean_ms": 0.15852639493955806,
+      "latency_max_ms": 0.20800007041543722,
       "decisions": 11
     },
     {
@@ -9377,8 +9378,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14914773319932548,
-      "latency_max_ms": 0.21004094742238522,
+      "latency_mean_ms": 0.16335990618575705,
+      "latency_max_ms": 0.26829191483557224,
       "decisions": 11
     },
     {
@@ -9401,8 +9402,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21939826663583517,
-      "latency_max_ms": 0.3347080200910568,
+      "latency_mean_ms": 0.2182350493967533,
+      "latency_max_ms": 0.5096249515190721,
       "decisions": 25
     },
     {
@@ -9425,8 +9426,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22787311742001254,
-      "latency_max_ms": 0.40962500497698784,
+      "latency_mean_ms": 0.21741131280103454,
+      "latency_max_ms": 0.42516598477959633,
       "decisions": 23
     },
     {
@@ -9449,8 +9450,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21006599726045833,
-      "latency_max_ms": 0.2952499780803919,
+      "latency_mean_ms": 0.18098024541840832,
+      "latency_max_ms": 0.29333296697586775,
       "decisions": 17
     },
     {
@@ -9473,8 +9474,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15177793490389985,
-      "latency_max_ms": 0.2299170009791851,
+      "latency_mean_ms": 0.1485279140373071,
+      "latency_max_ms": 0.20662497263401747,
       "decisions": 15
     },
     {
@@ -9497,8 +9498,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2130560684376038,
-      "latency_max_ms": 0.36970898509025574,
+      "latency_mean_ms": 0.19132530836101908,
+      "latency_max_ms": 0.3119580214843154,
       "decisions": 26
     },
     {
@@ -9521,8 +9522,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.24131948076602486,
-      "latency_max_ms": 0.40012504905462265,
+      "latency_mean_ms": 0.2266681813462465,
+      "latency_max_ms": 0.36645797081291676,
       "decisions": 27
     },
     {
@@ -9545,8 +9546,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.32106883135502756,
-      "latency_max_ms": 0.5883330013602972,
+      "latency_mean_ms": 0.29026531948424555,
+      "latency_max_ms": 0.5370409926399589,
       "decisions": 46
     },
     {
@@ -9569,8 +9570,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.28436663560569286,
-      "latency_max_ms": 0.49870903603732586,
+      "latency_mean_ms": 0.2587652765214443,
+      "latency_max_ms": 0.5177919520065188,
       "decisions": 30
     },
     {
@@ -9593,8 +9594,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22878865550818114,
-      "latency_max_ms": 0.4226249875500798,
+      "latency_mean_ms": 0.21316230714578052,
+      "latency_max_ms": 0.38533308543264866,
       "decisions": 29
     },
     {
@@ -9617,8 +9618,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1617501548025757,
-      "latency_max_ms": 0.23950007744133472,
+      "latency_mean_ms": 0.14539083349518478,
+      "latency_max_ms": 0.2068749163299799,
       "decisions": 8
     },
     {
@@ -9641,8 +9642,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.21637497203690664,
-      "latency_max_ms": 0.2620000159367919,
+      "latency_mean_ms": 0.18548814114183187,
+      "latency_max_ms": 0.21850003395229578,
       "decisions": 7
     },
     {
@@ -9665,8 +9666,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2341580887635549,
-      "latency_max_ms": 0.32354099676012993,
+      "latency_mean_ms": 0.21632995049003512,
+      "latency_max_ms": 0.3446249756962061,
       "decisions": 24
     },
     {
@@ -9689,8 +9690,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.1448360038921237,
-      "latency_max_ms": 0.20987505558878183,
+      "latency_mean_ms": 0.14564454710731903,
+      "latency_max_ms": 0.2116659888997674,
       "decisions": 15
     },
     {
@@ -9713,8 +9714,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13806526216545276,
-      "latency_max_ms": 0.2002499531954527,
+      "latency_mean_ms": 0.13876789515571936,
+      "latency_max_ms": 0.1990830060094595,
       "decisions": 7
     },
     {
@@ -9737,8 +9738,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2243849914520979,
-      "latency_max_ms": 0.303708016872406,
+      "latency_mean_ms": 0.2062767604365945,
+      "latency_max_ms": 0.2727080136537552,
       "decisions": 25
     },
     {
@@ -9761,8 +9762,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2486205986760398,
-      "latency_max_ms": 0.41429197881370783,
+      "latency_mean_ms": 0.2238883146461337,
+      "latency_max_ms": 0.37858402356505394,
       "decisions": 47
     },
     {
@@ -9785,8 +9786,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.13792120282434753,
-      "latency_max_ms": 0.20141596905887127,
+      "latency_mean_ms": 0.131083096170591,
+      "latency_max_ms": 0.19345793407410383,
       "decisions": 9
     },
     {
@@ -9809,8 +9810,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.17005739209707826,
-      "latency_max_ms": 0.24433305952697992,
+      "latency_mean_ms": 0.1494636308052577,
+      "latency_max_ms": 0.21491607185453176,
       "decisions": 16
     },
     {
@@ -9833,8 +9834,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23398891789838672,
-      "latency_max_ms": 0.39300008211284876,
+      "latency_mean_ms": 0.20928555921487071,
+      "latency_max_ms": 0.3346250159665942,
       "decisions": 34
     },
     {
@@ -9857,8 +9858,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20629759611827986,
-      "latency_max_ms": 0.278000021353364,
+      "latency_mean_ms": 0.18507772724011115,
+      "latency_max_ms": 0.2524589654058218,
       "decisions": 7
     },
     {
@@ -9881,8 +9882,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22435410825822216,
-      "latency_max_ms": 0.3281659446656704,
+      "latency_mean_ms": 0.21754969986012349,
+      "latency_max_ms": 0.349957961589098,
       "decisions": 26
     },
     {
@@ -9905,8 +9906,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2525056880930888,
-      "latency_max_ms": 0.40612497832626104,
+      "latency_mean_ms": 0.23037489856882343,
+      "latency_max_ms": 0.3654160536825657,
       "decisions": 29
     },
     {
@@ -9929,8 +9930,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.12845226696559361,
-      "latency_max_ms": 0.19045802764594555,
+      "latency_mean_ms": 0.12550601137003728,
+      "latency_max_ms": 0.1712499652057886,
       "decisions": 7
     },
     {
@@ -9953,8 +9954,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.27810354475621824,
-      "latency_max_ms": 0.4124169936403632,
+      "latency_mean_ms": 0.25853083503467067,
+      "latency_max_ms": 0.4023750079795718,
       "decisions": 27
     },
     {
@@ -9977,8 +9978,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.19424229817972943,
-      "latency_max_ms": 0.2989580389112234,
+      "latency_mean_ms": 0.18139650946426572,
+      "latency_max_ms": 0.2839170629158616,
       "decisions": 33
     },
     {
@@ -10001,8 +10002,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.15559071801941501,
-      "latency_max_ms": 0.22270798217505217,
+      "latency_mean_ms": 0.1469165383076126,
+      "latency_max_ms": 0.25287491735070944,
       "decisions": 11
     },
     {
@@ -10025,8 +10026,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.22544442617800087,
-      "latency_max_ms": 0.3292079782113433,
+      "latency_mean_ms": 0.22122916319252303,
+      "latency_max_ms": 0.33850001636892557,
       "decisions": 24
     },
     {
@@ -10049,8 +10050,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.14247600587883166,
-      "latency_max_ms": 0.230583013035357,
+      "latency_mean_ms": 0.13188686820545367,
+      "latency_max_ms": 0.19100005738437176,
       "decisions": 7
     },
     {
@@ -10073,8 +10074,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.3221983375448373,
-      "latency_max_ms": 0.6226670229807496,
+      "latency_mean_ms": 0.2979489152259644,
+      "latency_max_ms": 0.5624580662697554,
       "decisions": 62
     },
     {
@@ -10097,8 +10098,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.23989927851491502,
-      "latency_max_ms": 0.4492499865591526,
+      "latency_mean_ms": 0.21580438543525007,
+      "latency_max_ms": 0.3548749955371022,
       "decisions": 36
     },
     {
@@ -10121,8 +10122,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.2239702901403819,
-      "latency_max_ms": 0.3678749781101942,
+      "latency_mean_ms": 0.1704287382641009,
+      "latency_max_ms": 0.20812498405575752,
       "decisions": 7
     },
     {
@@ -10145,8 +10146,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.18280077104767165,
-      "latency_max_ms": 0.34900009632110596,
+      "latency_mean_ms": 0.14132854994386435,
+      "latency_max_ms": 0.23641600273549557,
       "decisions": 9
     },
     {
@@ -10169,8 +10170,8 @@
       "fallbacks": 0,
       "restarts": 0,
       "faults": [],
-      "latency_mean_ms": 0.20906872232444584,
-      "latency_max_ms": 0.2851670142263174,
+      "latency_mean_ms": 0.1844749553129077,
+      "latency_max_ms": 0.22908300161361694,
       "decisions": 20
     }
   ]

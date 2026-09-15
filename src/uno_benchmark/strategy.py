@@ -94,9 +94,9 @@ def select_action(observation: dict, agent_state):
             return 0.0
         belief = beliefs.seats[opponent]
         constrained = belief.constrained_count(hand_size)
-        n_match, n_color, n_wd4 = prob.count_pool_faces(pool, color, top)
+        n_match, n_wd4 = prob.count_pool_faces(pool, color, top)
         return prob.prob_must_draw(
-            hand_size, constrained, pool_total, n_match, n_wd4, n_color,
+            hand_size, constrained, pool_total, n_match, n_wd4,
             belief.matches_context(color, top[1], top[2]))
 
     def block_score(color, top: tuple) -> float:

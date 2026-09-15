@@ -67,6 +67,15 @@ def file_sha(path):
     return "sha256:" + h.hexdigest()
 
 
+def package_sha(package_dir):
+    """Hash every source file in the agent package (sorted for stability)."""
+    h = hashlib.sha256()
+    for path in sorted(Path(package_dir).glob("*.py")):
+        h.update(path.name.encode())
+        h.update(path.read_bytes())
+    return "sha256:" + h.hexdigest()
+
+
 def load_candidate(candidate_dir):
     root = Path(candidate_dir).resolve()
     manifest_path = root / "submission.json"
@@ -142,7 +151,10 @@ def run_benchmark(uno, candidate_dir, opponents, seed, blocks, report_path,
                                                     block_seed)
             _, info = run_protocol_game(
                 block_seed, agent_cmds, baselines, config, timeout=timeout,
-                init_timeout=init_timeout, game_id=game_id)
+                init_timeout=init_timeout, game_id=game_id,
+                agent_cwds={s: (str(candidate_root) if s == candidate_seat
+                                else str(ENGINE_ROOT))
+                            for s in agent_cmds})
             outcome = info["outcome"]
             placements = outcome["placements"]
             if outcome["is_draw"]:
@@ -243,6 +255,7 @@ def main(argv=None):
             "uno_checkout": str(uno),
             "uno_git_sha": git_sha(uno),
             "benchmark_agent_sha256": file_sha(BENCHMARK_AGENT),
+            "benchmark_package_sha256": package_sha(ENGINE_ROOT / "src" / "uno_benchmark"),
             "candidate_git_sha": git_sha(candidate_root),
         },
         "commands": {

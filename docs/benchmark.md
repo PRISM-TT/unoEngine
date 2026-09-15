@@ -30,8 +30,10 @@ the checkout's in-process baselines (used to measure the benchmark itself).
 
 The command resolves the candidate's manifest entrypoint (relative targets
 against the candidate directory, `python` to the current interpreter) and
-records it. Exit code is 0 when the candidate caused zero fallbacks and
-zero faults, 2 otherwise. Measuring the benchmark itself:
+records it. Each subprocess runs with its submission directory as its
+working directory, so relative configuration or weight paths resolve exactly
+as they do inside the container (`WORKDIR /app`). Exit code is 0 when the
+candidate caused zero fallbacks and zero faults, 2 otherwise. Measuring the benchmark itself:
 
 ```sh
 python3 tools/benchmark.py --uno /path/to/UNO --candidate . \

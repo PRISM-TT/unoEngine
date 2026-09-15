@@ -16,10 +16,11 @@ Approximations (documented, deterministic):
   retires the constraint (``context_matches=False``): cross-context
   information (e.g. proven wild absence) is ignored, which mildly
   overestimates opponents and plays safe.
-- Wild Draw Four legality needs the holder to lack the active colour. The
-  WD4 contribution is gated on exactly that: P(hand holds no active-colour
-  card), computed hypergeometrically (constrained cards are known
-  colour-free when the context matches).
+- Wild Draw Four legality is exact, not gated by an independence
+  assumption: every active-colour card is itself playable, so "no match"
+  already implies "no active-colour card" -- exactly when a WD4 is legal.
+  The complement of "can play" is therefore one hypergeometric term: the
+  free sample holds neither a match face nor a WD4.
 """
 
 from __future__ import annotations
@@ -46,15 +47,15 @@ def prob_none(population: int, successes: int, draws: int) -> float:
     return comb(failures, draws) / comb(population, draws)
 
 
-def count_pool_faces(pool: Counter, active_color, top: tuple) -> tuple[int, int, int]:
+def count_pool_faces(pool: Counter, active_color, top: tuple) -> tuple[int, int]:
     """Split the unknown pool for one context.
 
-    Returns ``(n_match, n_color, n_wd4)``: faces playable ignoring the WD4
-    restriction (colour/number/kind matches plus wilds), faces carrying the
-    active colour, and Wild Draw Four faces.
+    Returns ``(n_match, n_wd4)``: faces playable ignoring the WD4
+    restriction (colour/number/kind matches plus wilds), and Wild Draw Four
+    faces. Active-colour faces need no separate count: each one is itself
+    playable, so it is already inside ``n_match``.
     """
     n_match = 0
-    n_color = 0
     n_wd4 = 0
     top_kind, top_value = top[1], top[2]
     for (color, kind, value), count in pool.items():
@@ -65,37 +66,29 @@ def count_pool_faces(pool: Counter, active_color, top: tuple) -> tuple[int, int,
             n_match += count
             continue
         if color == active_color:
-            n_color += count
             n_match += count
         elif kind == NUMBER and top_kind == NUMBER and value == top_value:
             n_match += count
         elif kind in COLOURED_ACTIONS and top_kind == kind:
             n_match += count
-    return n_match, n_color, n_wd4
+    return n_match, n_wd4
 
 
 def prob_can_play(hand_size: int, constrained: int, pool_total: int,
-                  n_match: int, n_wd4: int, n_color: int,
+                  n_match: int, n_wd4: int,
                   context_matches: bool) -> float:
     """P(seat holds a legal play for the given context)."""
     if hand_size <= 0 or pool_total <= 0:
         return 0.0
     hand_size = min(hand_size, pool_total)
     if context_matches:
+        # Covered cards hold no match face and no WD4, so only free cards
+        # can play; otherwise the whole hand is free.
         free = max(0, min(hand_size, hand_size - constrained))
-        color_draws = free  # constrained cards are known colour-free
     else:
         free = hand_size
-        color_draws = hand_size
     free = min(free, pool_total)
-    p_no_match = prob_none(pool_total, n_match, free)
-    p_has_match = 1.0 - p_no_match
-    # Second chance: no ordinary match, but a WD4 that is actually legal,
-    # i.e. the hand additionally holds no active-colour card.
-    p_wd4_present = 1.0 - prob_none(pool_total, n_wd4, free)
-    p_no_color = prob_none(pool_total, n_color, min(color_draws, pool_total))
-    total = p_has_match + p_no_match * p_wd4_present * p_no_color
-    return max(0.0, min(1.0, total))
+    return 1.0 - prob_none(pool_total, n_match + n_wd4, free)
 
 
 def prob_must_draw(*args, **kwargs) -> float:

@@ -36,53 +36,95 @@ class PoolCountTest(unittest.TestCase):
             ("red", "number", 5): 2,
             ("blue", "number", 5): 1,   # value match vs red 5
             ("red", "skip", None): 2,   # colour match
-            ("green", "skip", None): 1,  # kind match vs red skip? no (top number)
+            ("green", "skip", None): 1,  # no match vs red number top
             (None, "wild", None): 1,
             (None, "wild_draw_four", None): 2,
         })
-        n_match, n_color, n_wd4 = prob.count_pool_faces(
-            pool, "red", ("red", "number", 5))
+        n_match, n_wd4 = prob.count_pool_faces(pool, "red", ("red", "number", 5))
         self.assertEqual(n_match, 2 + 1 + 2 + 1)  # colour + value + wild
-        self.assertEqual(n_color, 2 + 2)
         self.assertEqual(n_wd4, 2)
 
     def test_kind_match_counts(self):
         pool = Counter({("green", "skip", None): 2, ("red", "skip", None): 1,
                         ("red", "number", 3): 1})
-        n_match, _, _ = prob.count_pool_faces(pool, "red", ("blue", "skip", None))
+        n_match, n_wd4 = prob.count_pool_faces(pool, "red", ("blue", "skip", None))
         self.assertEqual(n_match, 2 + 1 + 1)  # kind x2 + colour
+        self.assertEqual(n_wd4, 0)
+
+
+def brute_prob_can_play(faces, hand_size, active_color, top):
+    """Exact P by enumerating every subset with true card legality."""
+    from itertools import combinations
+
+    from uno_benchmark.cards import is_playable_face
+    total = hits = 0
+    for combo in combinations(range(len(faces)), hand_size):
+        total += 1
+        hand = [faces[i] for i in combo]
+        has_color = any(color == active_color for color, _, _ in hand)
+        if any(is_playable_face(face, top, active_color, has_color)
+               for face in hand):
+            hits += 1
+    return hits / total
 
 
 class CanPlayTest(unittest.TestCase):
     def test_fully_constrained_matching_context_cannot_play(self):
-        self.assertEqual(prob.prob_can_play(5, 5, 90, 20, 4, 15, True), 0.0)
+        self.assertEqual(prob.prob_can_play(5, 5, 90, 20, 4, True), 0.0)
 
     def test_empty_hand_cannot_play(self):
-        self.assertEqual(prob.prob_can_play(0, 0, 90, 20, 4, 15, False), 0.0)
+        self.assertEqual(prob.prob_can_play(0, 0, 90, 20, 4, False), 0.0)
 
     def test_unconstrained_matches_hypergeometric(self):
         expected = 1.0 - prob.prob_none(90, 20, 5)
-        # WD4 term needs colour absence; with every pool card coloured red,
-        # p_no_color is 0 and the WD4 term vanishes.
-        got = prob.prob_can_play(5, 0, 90, 20, 0, 90, False)
+        got = prob.prob_can_play(5, 0, 90, 20, 0, False)
         self.assertAlmostEqual(got, expected)
 
-    def test_wd4_gated_on_colour_absence(self):
-        # Pool: only WD4s and red cards, active red. A 7-card hand must hold a
-        # red card... unless the pool is tiny; use a pool where colour absence
-        # is impossible: every non-WD4 card is red and hand covers them all.
-        pool_total, n_wd4, n_color = 10, 4, 6
-        # Hand of 7 from 10 with 6 reds: P(no red) = C(4,7)/C(10,7) = 0.
-        self.assertEqual(prob.prob_none(pool_total, n_color, 7), 0.0)
-        got = prob.prob_can_play(7, 0, pool_total, 0, n_wd4, n_color, False)
-        self.assertEqual(got, 0.0)  # WD4s present but never legal
-        # With no red cards at all, the same WD4s are fully live.
-        live = prob.prob_can_play(2, 0, 4, 0, 4, 0, False)
-        self.assertAlmostEqual(live, 1.0 - prob.prob_none(4, 4, 2))
+    def test_wd4_or_colour_single_card_hand_always_plays(self):
+        # Regression: one-card hand sampled from one active-colour card and
+        # one WD4. Either card is playable (the WD4 is legal exactly when
+        # the hand holds no colour card, which a WD4 single-card hand
+        # satisfies), so P = 1.0, not an independence product.
+        pool = Counter({("red", "number", 5): 1,
+                        (None, "wild_draw_four", None): 1})
+        n_match, n_wd4 = prob.count_pool_faces(pool, "red", ("red", "number", 9))
+        self.assertEqual(prob.prob_can_play(1, 0, 2, n_match, n_wd4, False), 1.0)
+
+    def test_colour_cards_count_as_themselves_not_just_wd4_gates(self):
+        # Seven cards from four WD4s and six reds must include a playable
+        # red, so P = 1.0 however dead the WD4s are.
+        self.assertEqual(prob.prob_can_play(7, 0, 10, 6, 4, False), 1.0)
+
+    def test_dead_pool_never_plays(self):
+        pool = Counter({("blue", "number", 1): 2})
+        n_match, n_wd4 = prob.count_pool_faces(pool, "red", ("red", "number", 5))
+        self.assertEqual((n_match, n_wd4), (0, 0))
+        self.assertEqual(prob.prob_can_play(1, 0, 2, 0, 0, False), 0.0)
+
+    def test_matches_brute_force_enumeration(self):
+        cases = [
+            ([("red", "number", 5), ("blue", "number", 1),
+              (None, "wild_draw_four", None)], 1, "red", ("red", "number", 9)),
+            ([("red", "number", 5), ("blue", "number", 1),
+              (None, "wild_draw_four", None)], 2, "red", ("red", "number", 9)),
+            ([("green", "skip", None), ("green", "skip", None),
+              ("red", "number", 3), (None, "wild", None),
+              (None, "wild_draw_four", None)], 2, "red", ("blue", "skip", None)),
+            ([("blue", "number", 1), ("blue", "number", 2),
+              ("yellow", "reverse", None)], 2, "red", ("red", "number", 5)),
+        ]
+        for faces, hand_size, active, top in cases:
+            pool = Counter(faces)
+            n_match, n_wd4 = prob.count_pool_faces(pool, active, top)
+            got = prob.prob_can_play(hand_size, 0, len(faces), n_match, n_wd4,
+                                     False)
+            expected = brute_prob_can_play(faces, hand_size, active, top)
+            self.assertAlmostEqual(got, expected, places=9,
+                                   msg=f"{faces} h={hand_size}")
 
     def test_constraint_reduces_estimated_ability(self):
-        free = prob.prob_can_play(5, 0, 90, 20, 4, 15, True)
-        constrained = prob.prob_can_play(5, 3, 90, 20, 4, 15, True)
+        free = prob.prob_can_play(5, 0, 90, 20, 4, True)
+        constrained = prob.prob_can_play(5, 3, 90, 20, 4, True)
         self.assertLess(constrained, free)
 
 
