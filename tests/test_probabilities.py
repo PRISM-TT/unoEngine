@@ -145,6 +145,19 @@ class CanPlayTest(unittest.TestCase):
         constrained = prob.prob_can_play(5, 3, 90, (20, 4), True)
         self.assertLess(constrained, free)
 
+    def test_conservation_conditions_free_sample(self) -> None:
+        """Conditioning on allocated covered cards gives the exact 1/2.
+
+        A three-card pool holds one match and two non-matches; a two-card
+        hand has one covered (non-match) card. Sampling the free card from
+        the full pool gives 2/3 must-draw, but the covered card is already
+        allocated, so the free card comes from the remaining two cards and
+        must-draw is 1/2.
+        """
+        self.assertAlmostEqual(prob.prob_must_draw(2, 1, 3, (1, 0), True), 0.5)
+        # The unconditioned full-pool sample is the old (wrong) 2/3.
+        self.assertAlmostEqual(prob.prob_none(3, 1, 1), 2.0 / 3.0)
+
 
 if __name__ == "__main__":
     unittest.main()

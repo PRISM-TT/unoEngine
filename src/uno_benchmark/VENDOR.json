@@ -1,10 +1,10 @@
 {
   "components": ["uno_benchmark/protocol.py"],
   "source_repository": "PRISM-TT/UNO (organizer game engine)",
-  "source_revision": "b7f4fac17c2846beb64d4aa496fd7eb55a962019",
+  "source_revision": "f3c6d7f8872c0175436f0da21502e9e8557aa2ca",
   "source_paths": ["src/triad_uno/protocol.py"],
   "protocol_version": "1.0",
   "ruleset": "triad-uno-v1",
-  "vendored_on": "2026-09-14",
+  "vendored_on": "2026-09-17",
   "notes": "protocol.py is stdlib-only and designed for vendoring. The benchmark agent never imports the organizer engine; organizer tools use a checkout supplied via --uno."
 }

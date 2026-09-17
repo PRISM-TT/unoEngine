@@ -33,6 +33,27 @@ from uno_benchmark.cards import WILD, WILD_DRAW_FOUR, Face, build_deck_faces, fa
 DECK_COUNTER: Counter[Face] = Counter(build_deck_faces())
 
 
+def pending_penalty(history: list[dict[str, Any]]) -> int:
+    """Return the unresolved Draw Two / Wild Draw Four total.
+
+    The organizer deliberately keeps the wire action vocabulary unchanged:
+    ``draw`` accepts a pending penalty and ``play`` continues it.  The public
+    history is sufficient to reconstruct the amount after a restart, so the
+    benchmark does not need process-local state.
+    """
+    total = 0
+    for ev in history:
+        if ev.get("type") == "play":
+            kind = face_of(ev.get("card") or {})[1]
+            if kind == "draw_two":
+                total += 2
+            elif kind == "wild_draw_four":
+                total += 4
+        elif ev.get("type") == "penalty_draw":
+            total = 0
+    return total
+
+
 @dataclass
 class SeatBelief:
     """Absence knowledge for one opponent seat (index = seat number).

@@ -23,9 +23,11 @@ sizes:
   the observation's. On any mismatch, absence info and discard identities
   are dropped (unknown = deck minus our hand) and scoring continues on the
   safe fallback. Audited exact over 2,947 decisions across 30 engine games.
-- **Normal draws vs penalties.** Only `draw` events establish absence.
-  `penalty_draw` and `initial_draw_two` are acquisitions of unknown cards
-  and never constrain beliefs; the two are tracked separately throughout.
+- **Normal draws vs penalties.** Only normal `draw` events establish
+  absence. `penalty_draw` and `initial_draw_two` are acquisitions of unknown
+  cards and never constrain beliefs. An unresolved multiplier chain is
+  reconstructed from public `play` events: Draw Two adds 2, Wild Draw Four
+  adds 4, and `penalty_draw` clears the chain.
 
 A normal draw proves the seat held no legal card *before* drawing: no
 active-colour card, no top value/kind match, no Wild, and no Wild Draw Four
@@ -54,7 +56,19 @@ a uniform random sample without replacement from the unknown pool
 public counts, with the absence data carrying the information).
 
 - `P(must draw) = 1 - P(can play)`, computed exactly for the model (one
-  hypergeometric term).
+  hypergeometric term, two when the absence context is stale).
+- **Card conservation.** Covered cards are real cards already allocated, so
+  the free sample is conditioned on them: it is drawn from the pool with the
+  covered cards removed, not from the full pool. In the three-card example
+  (one match, one covered non-match, one free card) this corrects `must
+  draw` from 2/3 to the enumerated 1/2.
+- **Absences persist across context changes.** A draw on Red 7 proves no
+  Red, no 7s of any colour, and no Wilds -- and all three facts survive a
+  change to e.g. Blue 7. Covered cards are therefore modelled as a second
+  sample from the unknown pool minus the excluded faces (old colour, old
+  kind/value, all Wilds); the free sample is then drawn from the remaining
+  pool once those covered cards are allocated. Only the independence of the
+  two samples is approximate.
 - **Wild Draw Four colour restriction** is enforced with no independence
   assumption: every active-colour card is itself playable, so "no match"
   already implies "no active-colour card" -- exactly the condition under
@@ -69,23 +83,46 @@ public counts, with the absence data carrying the information).
 
 Fixed priority, deterministic, ties by supplied legal-action order:
 
-1. **Finish immediately** when a legal play empties our hand.
-2. **Imminent opponent finish** (next unfinished seat holds exactly one
-   card): Draw Two / Wild Draw Four (+20), then Skip (+15), then Reverse
-   (+10). Penalties land on the next seat, skips remove them, reverses move
-   them out of the next slot -- all under the event's direction/skip rules
-   with finished seats skipped.
-3. **Otherwise** score every legal option:
-   - follow-up plays remaining in our hand (exact -- we know our cards,
-     including the WD4 colour restriction), weight 1.0;
-   - must-draw probability of the next two unfinished seats under the
-     resulting colour/top, weight 2.0 (penalty hand-size changes are not
-     modelled; the danger bonus carries penalty value);
-   - Wild cost 1.5 / WD4 cost 1.0 for spending flexibility, plus a 0.1 tempo
-     nudge for playing over keeping.
-   `keep`, initial colour choices, and the forced `draw` are scored on the
-   same scale, so a drawn Wild is kept exactly when its flexibility beats
-   playing it, and the initial colour maximizes follow-ups plus blocks.
+1. **Finish immediately** when a legal play empties our hand, or when a
+   turn-preserving Skip chain guarantees the finish on a later turn. A
+   multiplier now hands the next seat a stack-or-draw decision, so it is not
+   treated as a guaranteed return of the turn.
+   E.g. Red Skip + Red Reverse with two players left: Skip -> Reverse is a
+   forced finish and is taken over the higher raw Reverse score.
+2. **Continue an incoming multiplier** when possible. The strategy prefers a
+   legal stack over `draw`: Draw Two is valid only on Draw Two, while Wild
+   Draw Four is valid on either multiplier. The score credits the accumulated
+   penalty and the larger contribution of a Wild Draw Four.
+3. **Short-hand opponents** per attack: Draw Two / Wild Draw Four first,
+   then Skip, then Reverse. The defence weight (20 / 15 / 10) is scaled by
+   the victim's estimated chance of finishing in the context we leave -- a
+   one-card seat's `P(can play)` (a two-card seat is scaled by `0.2`), so a
+   history-proven dead card earns nothing. Draw Two / WD4 also add the value
+   of the forced cards separately (+1 per card), and a Reverse earns nothing
+   when the denied seat still moves next (the two-player case). Handing the
+   upcoming move to a live threat costs -10 scaled the same way.
+4. **Otherwise** score every legal option:
+   - follow-up plays remaining in our hand, doubled with 2 cards to set up
+     the finish. When the move keeps the turn (the initial colour choice or a
+     Skip) the context is exactly what we act on next, so small hands get a
+     bounded lookahead over our own cards; otherwise the count is halved
+     because intervening players can change the top;
+   - must-draw probability of the upcoming unfinished seats under the
+     resulting colour/top, weight 2.0 with 1.0 / 0.5 / 0.25 distance decay
+     over all three opponents. Reverse plays are scored in the flipped
+     direction; Skip/Draw plays start pressure after the denied/decision
+     seat. The accumulated multiplier is included in the attack bonus;
+   - Wild cost 1.5 / WD4 cost 1.0 at 5+ cards, half at 4, quarter at 3 or
+     fewer (placement points reward surviving over hoarding), plus a 1.1
+     tempo reward for playing so a playable coloured draw is spent rather
+     than kept as a future option.
+   `keep`, initial colour choices, normal `draw`, and penalty-accepting
+   `draw` are scored on the same scale: `keep` is discounted like an
+   unpreserved follow-up, and the
+   initial colour is valued by the best play it enables (the engine keeps
+   the turn after `choose_color`). A drawn Wild is kept exactly when its
+   flexibility beats playing it -- with an extra +1.0 keep incentive when
+   the drawn Wild is our only one and our hand has 5+ cards.
 
 Reversed direction and finished seats use the observation's direction with
 cyclic skip-ahead; `CHOOSE_INITIAL_COLOR`, `AFTER_DRAW`, and `TURN` all flow

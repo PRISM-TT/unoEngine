@@ -71,6 +71,16 @@ class ReconstructTest(unittest.TestCase):
         self.assertTrue(beliefs.seats[2].has_constraint)  # normal draw
         self.assertEqual(beliefs.seats[2].hand_before, 7)
 
+    def test_pending_penalty_reconstructs_stacked_total(self) -> None:
+        """Public multiplier plays accumulate until the penalty is drawn."""
+        history = [
+            {"type": "play", "card": {"kind": "draw_two"}},
+            {"type": "play", "card": {"kind": "wild_draw_four"}},
+        ]
+        self.assertEqual(knowledge.pending_penalty(history), 6)
+        history.append({"type": "penalty_draw", "count": 6})
+        self.assertEqual(knowledge.pending_penalty(history), 0)
+
     def test_from_draw_play_does_not_consume_constrained(self) -> None:
         """A from_draw play consumes a free card, not a covered one."""
         beliefs = knowledge.reconstruct(HIST_FROM_DRAW, own_seat=0)

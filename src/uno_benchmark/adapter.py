@@ -12,7 +12,6 @@ adapter so the reference agents under ``examples/`` run unchanged.
 
 from __future__ import annotations
 
-import json
 import sys
 from collections.abc import Callable
 from typing import Any
@@ -35,16 +34,18 @@ def _send(msg: dict[str, Any]) -> None:
 
 
 def _handle_initialize(msg: dict[str, Any],
-                       on_initialize: InitializeHook | None) -> None:
+                       on_initialize: InitializeHook | None) -> Any:
     state = (on_initialize(msg["game_id"], msg["seat"], msg.get("config", {}))
              if on_initialize is not None else None)
     if state is not None and not protocol.is_checkpoint_ok(state):
         log("benchmark: initial checkpoint oversized; sending null")
         state = None
     _send(protocol.build_ready(msg["request_id"], state))
+    return state
 
 
-def _handle_act(msg: dict[str, Any], select_action: SelectAction) -> None:
+def _handle_act(msg: dict[str, Any], select_action: SelectAction,
+                checkpoint: Any = None) -> Any:
     action_id, new_state = select_action(
         msg["observation"], msg.get("agent_state"))
     if not isinstance(action_id, str):
@@ -54,13 +55,15 @@ def _handle_act(msg: dict[str, Any], select_action: SelectAction) -> None:
         log("benchmark: checkpoint exceeds 1 MiB; failing this response")
         sys.exit(1)
     _send(protocol.build_action(msg["request_id"], action_id, new_state))
+    return checkpoint if new_state is None else new_state
 
 
 def _handle_game_over(msg: dict[str, Any],
-                      on_game_over: GameOverHook | None) -> None:
+                      on_game_over: GameOverHook | None,
+                      checkpoint: Any = None) -> None:
     if on_game_over is not None:
         on_game_over(msg["outcome"], msg.get("final_observation", {}),
-                     msg.get("agent_state"))
+                     checkpoint)
     _send(protocol.build_done(msg["request_id"]))
 
 
@@ -78,14 +81,16 @@ def run_agent(select_action: SelectAction,
     Exceptions from the hooks are not swallowed: the process prints the
     traceback to stderr and exits non-zero so the organizer can restart it.
     """
+    checkpoint: Any = None
     for raw in sys.stdin:
         line = raw.strip()
         if not line:
             continue
-        try:
-            msg = json.loads(line)
-        except json.JSONDecodeError:
-            log("benchmark: ignoring non-JSON input line")
+        msg, parse_error = protocol.parse_line(line)
+        if parse_error is not None:
+            log(f"benchmark: ignoring non-JSON input line: {parse_error}")
+            continue
+        if msg is None:
             continue
         err = protocol.validate_organizer_message(msg)
         if err is not None:
@@ -93,9 +98,9 @@ def run_agent(select_action: SelectAction,
             continue
         mtype = msg["type"]
         if mtype == "initialize":
-            _handle_initialize(msg, on_initialize)
+            checkpoint = _handle_initialize(msg, on_initialize)
         elif mtype == "act":
-            _handle_act(msg, select_action)
+            checkpoint = _handle_act(msg, select_action, checkpoint)
         elif mtype == "game_over":
-            _handle_game_over(msg, on_game_over)
+            _handle_game_over(msg, on_game_over, checkpoint)
             return

@@ -12,10 +12,19 @@ Approximations (documented, deterministic):
   draws), but conditional on the public counts this is the neutral prior,
   and the absence constraints carry the actual information.
 - A matching-context constraint makes its covered cards certainly
-  unplayable, so only free cards can play. A changed active colour or top
-  retires the constraint (``context_matches=False``): cross-context
-  information (e.g. proven wild absence) is ignored, which mildly
-  overestimates opponents and plays safe.
+  unplayable, so only free cards can play. The covered cards are still real
+  cards drawn from the unknown pool, so the free sample is conditioned on
+  them already being allocated: it is drawn from the pool with the covered
+  cards removed (card conservation), not from the full pool.
+- The free sample in the stale-constraint branch is conditioned the same
+  way: after the covered sample is allocated from the restricted pool, the
+  free cards are drawn from the full pool minus those covered cards.
+- A changed active colour or top retires only the match: covered cards still
+  hold no old-colour card, no old kind/value match, and no Wild, so they are
+  modelled as a second uniform sample from the unknown pool minus those
+  excluded faces, independent of the free sample. This independence is the
+  added approximation (the two samples partition one hand); the exclusion
+  itself is exact given the constraint.
 - Wild Draw Four legality is exact, not gated by an independence
   assumption: every active-colour card is itself playable, so "no match"
   already implies "no active-colour card" -- exactly when a WD4 is legal.
@@ -77,31 +86,73 @@ def count_pool_faces(pool: Counter[Face], active_color: str | None,
     return n_match, n_wd4
 
 
+def count_restricted_faces(pool: Counter[Face],
+                           constraint: tuple[str | None, str | None,
+                                             int | None],
+                           active_color: str | None,
+                           top: Face) -> tuple[int, int]:
+    """Split the unknown pool for covered cards under a stale constraint.
+
+    A normal draw on ``constraint`` (colour, kind, value) proved the covered
+    cards hold no card of the old colour, no old kind/value match of any
+    colour, and no Wild or Wild Draw Four -- facts that survive a context
+    change. Returns ``(restricted_total, n_restricted_plays)``: unknown
+    cards outside all excluded faces, and among them the faces playable in
+    the current context (colour/number/kind matches; never Wilds, which the
+    covered cards provably lack).
+    """
+    old_color, old_kind, old_value = constraint
+    restricted_total = 0
+    n_plays = 0
+    for (color, kind, value), count in pool.items():
+        if kind == WILD or kind == WILD_DRAW_FOUR:
+            continue
+        if color == old_color:
+            continue
+        if (old_kind == NUMBER and kind == NUMBER and value == old_value):
+            continue
+        if old_kind in COLOURED_ACTIONS and kind == old_kind:
+            continue
+        restricted_total += count
+        if _face_matches(color, kind, value, active_color, top):
+            n_plays += count
+    return restricted_total, n_plays
+
+
 def prob_can_play(hand_size: int, constrained: int, pool_total: int,
                   pool_counts: tuple[int, int],
-                  context_matches: bool) -> float:
+                  context_matches: bool,
+                  restricted: tuple[int, int] | None = None) -> float:
     """P(seat holds a legal play for the given context).
 
     ``pool_counts`` is the ``(n_match, n_wd4)`` split from
-    :func:`count_pool_faces`.
+    :func:`count_pool_faces`. With a stale constraint, ``restricted`` is the
+    :func:`count_restricted_faces` split for the covered cards.
     """
     n_match, n_wd4 = pool_counts
     if hand_size <= 0 or pool_total <= 0:
         return 0.0
     hand_size = min(hand_size, pool_total)
-    if context_matches:
+    if context_matches or restricted is None:
         # Covered cards hold no match face and no WD4, so only free cards
-        # can play; otherwise the whole hand is free.
-        free = max(0, min(hand_size, hand_size - constrained))
-    else:
-        free = hand_size
-    free = min(free, pool_total)
-    return 1.0 - prob_none(pool_total, n_match + n_wd4, free)
+        # can play. They are real cards, so condition the free sample on the
+        # covered cards already being allocated: draw it from the pool with
+        # the covered cards removed.
+        covered = max(0, min(constrained, hand_size))
+        free = hand_size - covered
+        return 1.0 - prob_none(pool_total - covered, n_match + n_wd4, free)
+    restricted_total, n_restricted_plays = restricted
+    covered = min(constrained, hand_size, restricted_total)
+    free = hand_size - covered
+    return 1.0 - (prob_none(restricted_total, n_restricted_plays, covered)
+                  * prob_none(pool_total - covered, n_match + n_wd4, free))
 
 
 def prob_must_draw(hand_size: int, constrained: int, pool_total: int,
                    pool_counts: tuple[int, int],
-                   context_matches: bool) -> float:
+                   context_matches: bool,
+                   restricted: tuple[int, int] | None = None) -> float:
     """P(seat has no legal play) = complement of :func:`prob_can_play`."""
     return 1.0 - prob_can_play(
-        hand_size, constrained, pool_total, pool_counts, context_matches)
+        hand_size, constrained, pool_total, pool_counts, context_matches,
+        restricted)
