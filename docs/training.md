@@ -1,12 +1,8 @@
 # Training: simulator, seeds, self-play
 
-These steps run from a separate organizer **engine checkout** (see
-`benchmark.md`), never from the benchmark agent. The benchmark agent must
-still run with no engine, no network, and no sibling repositories.
-
-The engine runs without Docker, databases, or ML dependencies, so training
-loops stay in-process and fast (millions of baseline games per hour on a
-laptop; measure your own loop).
+Use the bundled evaluator (see `local-testing.md`). From this repository's
+root, run `export PYTHONPATH="$PWD/local_evaluator/src"` before the examples.
+Your submitted agent must run without this development dependency.
 
 ## In-process simulator
 
@@ -45,20 +41,15 @@ same observation dict the protocol delivers. Invalid outputs fall back to
 | `RandomAgent(seed)` | Uniform over legal actions (seeded per instance). |
 | `HeuristicAgent(seed)` | Plays first non-wild in canonical order, presses playable draws, saves wilds. |
 
-Mix them (`--mix` in `triad-uno play` / `python -m triad_uno.simulator`) for
+Mix them in `run_game` or `python -m triad_uno.simulator` for
 diverse self-play. Independent per-instance RNG keeps bots uncorrelated.
 
 ## Protocol agents in training
 
-Validate subprocess agents (Python, TypeScript, or any language) against
-baselines without containers. Point `--cmd` at an example agent or the
-benchmark agent itself:
-
 ```sh
-# From the engine checkout; replace the path with your unoEngine root:
-uv run triad-uno validate-agent --cmd "python $PWD/src/benchmark_agent.py" --games 3 --seats 0
-uv run triad-uno validate-agent --cmd "python $PWD/examples/python_heuristic/agent.py" --games 1 --seats 2
+python3 tools/local_match.py --games 3
+python3 tools/local_match.py --restart-test --games 3
 ```
 
-Reports include wins/placements, inference latency (mean/max), fallbacks, and
-restarts -- the same signals the benchmark harness records.
+Reports include placements, latency, fallbacks and restarts. Use the in-process
+simulator above for bulk training and this runner for submission conformance.

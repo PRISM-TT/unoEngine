@@ -22,3 +22,9 @@ Layout: `submission.json`, `Dockerfile`, `requirements.txt`, `provenance.md`
 with `python3 -m unittest discover -s tests`); `docs/` (benchmark command,
 training, organizer packaging, published measurements); `examples/`
 (reference agents); `reports/` (generated JSON).
+
+## Bundled local evaluator
+
+Run `python3 tools/local_match.py --games 3` for protocol self-play without
+a separate evaluator checkout. See [local testing](docs/local-testing.md) for
+baselines, training, validation and snapshot provenance.

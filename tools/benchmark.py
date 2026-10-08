@@ -12,8 +12,7 @@ Usage:
         --opponents benchmark --seed 1 --blocks 25 --report reports/run.json
 
 Report JSON contains seeds, revisions, commands, configuration, per-game
-results, and block-level uncertainty. Standard library only (plus the UNO
-checkout supplied via --uno, which is an organizer tool dependency -- the
+results, and block-level uncertainty. Standard library only (the bundled local evaluator; --uno optionally overrides it -- the
 benchmark *agent* itself never imports it).
 """
 
@@ -71,13 +70,10 @@ def find_uno_checkout(explicit: str | None = None) -> Path:
         if (cand / "src" / "triad_uno" / "protocol.py").exists():
             return cand
         raise SystemExit(f"--uno {explicit} is not a UNO checkout")
-    env = os.environ.get("UNO_CHECKOUT")
-    if env and (Path(env) / "src" / "triad_uno" / "protocol.py").exists():
-        return Path(env)
-    sibling = ENGINE_ROOT.parent / "UNO"
-    if (sibling / "src" / "triad_uno" / "protocol.py").exists():
-        return sibling
-    raise SystemExit("no UNO checkout found; pass --uno /path/to/UNO")
+    bundled = ENGINE_ROOT / "local_evaluator"
+    if (bundled / "src" / "triad_uno" / "protocol.py").exists():
+        return bundled
+    raise SystemExit("bundled evaluator missing; refresh it or pass --uno /path/to/UNO")
 
 
 def git_sha(path: Path) -> str | None:
@@ -297,7 +293,7 @@ def summarize(games_out: list[dict[str, Any]],
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments, run the benchmark, and write the report."""
     ap = argparse.ArgumentParser(description="unoEngine organizer benchmark")
-    ap.add_argument("--uno", default=None, help="UNO engine checkout path")
+    ap.add_argument("--uno", default=None, help="optional UNO checkout override (default: bundled evaluator)")
     ap.add_argument("--candidate", required=True,
                     help="candidate submission directory (submission.json + src/)")
     ap.add_argument("--opponents",
@@ -329,7 +325,9 @@ def main(argv: list[str] | None = None) -> int:
         "elapsed_s": time.time() - started,
         "revisions": {
             "uno_checkout": str(uno),
-            "uno_git_sha": git_sha(uno),
+            "uno_git_sha": git_sha(uno) if uno != ENGINE_ROOT / "local_evaluator" else None,
+            "local_evaluator": (json.loads((uno / "VENDOR.json").read_text())
+                                if (uno / "VENDOR.json").exists() else None),
             "benchmark_agent_sha256": file_sha(BENCHMARK_AGENT),
             "benchmark_package_sha256": package_sha(ENGINE_ROOT / "src" / "uno_benchmark"),
             "candidate_git_sha": git_sha(candidate_root),

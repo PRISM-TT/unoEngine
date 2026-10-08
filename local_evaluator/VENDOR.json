@@ -1,0 +1,83 @@
+{
+  "game": "uno",
+  "source_revision": "78c29dd79f9e52c6c2c24c0e8339af585d046103",
+  "files": {
+    "__init__.py": {
+      "source_sha256": "95370bac24e610c551e16f7f70921e5dec65ea9be281e509083cc3016565f092",
+      "bundled_sha256": "95370bac24e610c551e16f7f70921e5dec65ea9be281e509083cc3016565f092"
+    },
+    "cards.py": {
+      "source_sha256": "b0e124a8d7d7970fb1cabf946228e9bf6e69ae301b4cd00389b8320a85e23df6",
+      "bundled_sha256": "b0e124a8d7d7970fb1cabf946228e9bf6e69ae301b4cd00389b8320a85e23df6"
+    },
+    "engine.py": {
+      "source_sha256": "4521dbb28fef3e04109d8554f40abda565cc9f76cb1e96e341824c4174a08cc6",
+      "bundled_sha256": "4521dbb28fef3e04109d8554f40abda565cc9f76cb1e96e341824c4174a08cc6"
+    },
+    "protocol.py": {
+      "source_sha256": "3cb711b2df3f5204f86603887c61ec7420502f9a7ab2f284d3669eec2bbf6135",
+      "bundled_sha256": "3cb711b2df3f5204f86603887c61ec7420502f9a7ab2f284d3669eec2bbf6135"
+    },
+    "baselines.py": {
+      "source_sha256": "dd9442cd8bc8f59ca13a2b48a7a44ac1389ec9d9f78b4865c4c368c02d61fef0",
+      "bundled_sha256": "dd9442cd8bc8f59ca13a2b48a7a44ac1389ec9d9f78b4865c4c368c02d61fef0"
+    },
+    "simulator.py": {
+      "source_sha256": "9e2d2837d45c639a4ef77cfef94f8bceef4b07bacd12af5aeb850d9d1a8204d1",
+      "bundled_sha256": "9e2d2837d45c639a4ef77cfef94f8bceef4b07bacd12af5aeb850d9d1a8204d1"
+    },
+    "local_runner.py": {
+      "source_sha256": "49d18b3840801464aa453987ba8d5e0c6adbf9e6820f197042a57cf410187b90",
+      "bundled_sha256": "49d18b3840801464aa453987ba8d5e0c6adbf9e6820f197042a57cf410187b90"
+    },
+    "agent_session.py": {
+      "source_sha256": "626dead831e6ec632c7746742bea4168cc45c075532732e0f17595e58720c802",
+      "bundled_sha256": "626dead831e6ec632c7746742bea4168cc45c075532732e0f17595e58720c802"
+    },
+    "scoring.py": {
+      "source_sha256": "16b63d43a5a9550da08bbbce18de2b090ebc47a2fa73e9efc5b13fce5c75419f",
+      "bundled_sha256": "16b63d43a5a9550da08bbbce18de2b090ebc47a2fa73e9efc5b13fce5c75419f"
+    },
+    "schemas/act.json": {
+      "source_sha256": "981fcae6a6605fb6972c6a832c00857673bf6cdbf5e141edf5d1ae4a0a9cd8c9",
+      "bundled_sha256": "981fcae6a6605fb6972c6a832c00857673bf6cdbf5e141edf5d1ae4a0a9cd8c9"
+    },
+    "schemas/action.json": {
+      "source_sha256": "f5cc3396d6a627dec7248819a1397414b5c50fcceafe5330528a89ba20586b96",
+      "bundled_sha256": "f5cc3396d6a627dec7248819a1397414b5c50fcceafe5330528a89ba20586b96"
+    },
+    "schemas/card.json": {
+      "source_sha256": "ebf58be7ed32d4285b2821daeba717f5c0125d675d538ce7eb44eea0ada9ae64",
+      "bundled_sha256": "ebf58be7ed32d4285b2821daeba717f5c0125d675d538ce7eb44eea0ada9ae64"
+    },
+    "schemas/done.json": {
+      "source_sha256": "3389d5b2580a535a230b009165243babbdfe6e1ce33000a708c7c26e29d38f29",
+      "bundled_sha256": "3389d5b2580a535a230b009165243babbdfe6e1ce33000a708c7c26e29d38f29"
+    },
+    "schemas/game_over.json": {
+      "source_sha256": "cd8ccf87bdaed3a8ad1a51bef894965195a96151b345e266ac541f61e56c66c0",
+      "bundled_sha256": "cd8ccf87bdaed3a8ad1a51bef894965195a96151b345e266ac541f61e56c66c0"
+    },
+    "schemas/initialize.json": {
+      "source_sha256": "3c94922ee13c4db77e01a2bf03f78a165c950811b4473d6112c2114af77d3412",
+      "bundled_sha256": "3c94922ee13c4db77e01a2bf03f78a165c950811b4473d6112c2114af77d3412"
+    },
+    "schemas/legal_action.json": {
+      "source_sha256": "8bec0db61dd44af2a3d816ee86aff6a13d12f7c8ce386522a12548840795e344",
+      "bundled_sha256": "8bec0db61dd44af2a3d816ee86aff6a13d12f7c8ce386522a12548840795e344"
+    },
+    "schemas/observation.json": {
+      "source_sha256": "e1b67e14c7295b4753500abd9a278d8a231c4150127e4095bc0a376f59540bf6",
+      "bundled_sha256": "e1b67e14c7295b4753500abd9a278d8a231c4150127e4095bc0a376f59540bf6"
+    },
+    "schemas/outcome.json": {
+      "source_sha256": "38d6fb2272b65db70151fbf2dd18218894422ac71cc90e121649dae606f27cef",
+      "bundled_sha256": "38d6fb2272b65db70151fbf2dd18218894422ac71cc90e121649dae606f27cef"
+    },
+    "schemas/ready.json": {
+      "source_sha256": "fabd84ee6a7fefc2e4f8a69d0ffbdbb66902a7f3a2ae964837b153f0e69ead52",
+      "bundled_sha256": "fabd84ee6a7fefc2e4f8a69d0ffbdbb66902a7f3a2ae964837b153f0e69ead52"
+    }
+  },
+  "adaptations": []
+}
