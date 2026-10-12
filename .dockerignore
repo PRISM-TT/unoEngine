@@ -1,10 +1,8 @@
-docs/
-tests/
-tools/
-reports/
-.git/
-__pycache__/
+.git
+__pycache__
 *.pyc
-.DS_Store
-STRATEGY.md
-README.md
+.venv
+node_modules
+reports
+event-output
+*.env

@@ -20,18 +20,23 @@ def main():
     parser.add_argument("--max-turns", type=int, default=1000)
     parser.add_argument("--timeout", type=float, default=5.0)
     parser.add_argument("--baseline-only", action="store_true", help="fast in-process baseline simulation")
-    parser.add_argument("--players", type=int, default=4, help="Bluff supports 4–8; UNO requires 4")
-    parser.add_argument("--decks", type=int, default=1, help="Bluff supports 1–8; UNO requires 1")
+    parser.add_argument("--players", type=int, default=4, help="UNO supports 2–10 players")
+    if GAME == "uno":
+        parser.add_argument("--initial-hand-size", type=int, default=7, help="cards initially dealt per player; one fixed deck")
+    else:
+        parser.add_argument("--decks", type=int, default=1, help="Bluff supports 1–8")
     parser.add_argument("--restart-test", action="store_true", help="UNO: restart every seat before its second decision")
     parser.add_argument("--report", type=Path, help="write JSON diagnostics")
     args = parser.parse_args()
     if args.games < 1 or args.timeout <= 0:
         parser.error("games and timeout must be positive")
     if GAME == "uno":
-        if (args.players, args.decks) != (4, 1):
-            parser.error("UNO uses four players and one deck")
         from triad_uno import engine, baselines, simulator, local_runner
-        config = engine.GameConfig(max_turns=args.max_turns)
+        try:
+            config = engine.GameConfig(max_turns=args.max_turns, players=args.players,
+                                       initial_hand_size=args.initial_hand_size)
+        except ValueError as exc:
+            parser.error(str(exc))
     else:
         if args.restart_test:
             parser.error("--restart-test is supported by the UNO runner only")
@@ -64,9 +69,9 @@ def main():
                 info = {"outcome": state.outcome.to_dict(), "fallbacks": result.fallbacks, "faults": result.faults}
         elif GAME == "uno":
             state, info = local_runner.run_protocol_game(
-                seed, {seat: command for seat in range(4)}, {}, config,
+                seed, {seat: command for seat in range(args.players)}, {}, config,
                 timeout=args.timeout, cwd=str(candidate),
-                chaos_kill=({seat: [2] for seat in range(4)} if args.restart_test else None))
+                chaos_kill=({seat: [2] for seat in range(args.players)} if args.restart_test else None))
         else:
             # The original Bluff runner inherits cwd for relative weights/configuration.
             import os

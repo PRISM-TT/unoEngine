@@ -28,7 +28,7 @@ class LocalEvaluatorTests(unittest.TestCase):
         source = ROOT / "local_evaluator/src" / ("triad_" + GAME)
         for name, record in manifest["files"].items():
             self.assertEqual(hashlib.sha256((source / name).read_bytes()).hexdigest(), record["bundled_sha256"])
-        self.assertEqual({str(p.relative_to(source)) for p in source.rglob("*")
+        self.assertEqual({p.relative_to(source).as_posix() for p in source.rglob("*")
                           if p.is_file() and "__pycache__" not in p.parts}, set(manifest["files"]))
         self.assertFalse((source / "server.py").exists())
         self.assertFalse((source / "submissions.py").exists())
@@ -41,6 +41,14 @@ class LocalEvaluatorTests(unittest.TestCase):
 
     def test_baseline_simulation(self):
         self.assertIsNotNone(self.run_match("--baseline-only")["outcome"])
+
+    def test_configurable_uno_protocol_game(self):
+        if GAME != "uno":
+            self.skipTest("UNO configuration only")
+        row = self.run_match("--players", "5", "--initial-hand-size", "6")
+        self.assertFalse(row["faults"])
+        self.assertEqual(len(row["fallbacks"]), 5)
+        self.assertEqual(sum(row["fallbacks"].values()), 0)
 
     def test_faulting_agent_fails_validation(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,10 +1,17 @@
 {
-  "components": ["uno_benchmark/protocol.py"],
-  "source_repository": "PRISM-TT/UNO (organizer game engine)",
-  "source_revision": "f3c6d7f8872c0175436f0da21502e9e8557aa2ca",
-  "source_paths": ["src/triad_uno/protocol.py"],
-  "protocol_version": "1.0",
-  "ruleset": "triad-uno-v1",
-  "vendored_on": "2026-09-17",
-  "notes": "protocol.py is stdlib-only and designed for vendoring. The benchmark agent never imports the organizer engine; organizer tools use a checkout supplied via --uno."
+  "source_repository": "UNO",
+  "source_revision": "event-runtime-v2",
+  "sha256": {
+    "protocol.py": "150ccabc9f142dc2af712c1a983bc0c3e48d04731372f270ae7ba81595075ed4",
+    "schemas/act.json": "b07b52766991e8d63fbfda6fb388bb4858b4928eaa8e77b0c9da09352c4edf71",
+    "schemas/action.json": "3a0a2b799ce8ecc3e9dd608ab83e94af2003b8c89b78437662ab8c051e563e3f",
+    "schemas/card.json": "7926bcc69d17cc229a4cf94b65ffdf20fe573d681c10fd228f685b6097368d15",
+    "schemas/done.json": "ededcc53e6a20ca88341e7cc5c9efbc2470ca52156c45967556c3379180de2e3",
+    "schemas/game_over.json": "a11f309c63e4a4023097d7ea398b3f49c77bf5b285705d3430bb2a5918d15b07",
+    "schemas/initialize.json": "0a5db779be291d198312d1d1852d85a47a3aeab3cef61d8a1af28b709837323f",
+    "schemas/legal_action.json": "ba05bc35540a4d3ee6bae1b38c3266c8bae47523c2bbab6dc95862aacb8b2f15",
+    "schemas/observation.json": "2c3bc9375c57eae3a5323ab76aff745a5923f2f266af09df69724bcad2db9a90",
+    "schemas/outcome.json": "3e45b53a482c0c6dd271cf99e85fc03e2ac77bf8041ed4aa98a95a69047ffcda",
+    "schemas/ready.json": "fbf088de447ac1a4b95992df15f7f1e96fa5eb1dfdb8a63916bbc2d809a895e8"
+  }
 }

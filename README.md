@@ -1,3 +1,7 @@
+# Event runtime update (2026-10-11)
+
+Images now follow the runtime 2 contract (UID 10000, exec ENTRYPOINT, resource/SDK labels). See [organizer RUNNING.md](../UNO/RUNNING.md). The walkthroughs below use four players/seven cards as defaults; the runtime supports configuration.
+
 # unoEngine — private benchmark agent + organizer testing tools
 
 Private organizer repository (not a participant entry). Two parts:

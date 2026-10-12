@@ -39,10 +39,11 @@ def main():
     target = ROOT / "local_evaluator" / "src" / PACKAGE
     for path in paths:
         relative = path.relative_to(source / "src" / PACKAGE) if path.is_absolute() else path
-        data = (source / "src" / PACKAGE / relative).read_bytes()
-        bundled = adapted(str(relative), data)
+        # Canonical text hashes and paths work across Windows/Linux checkouts.
+        data = (source / "src" / PACKAGE / relative).read_bytes().replace(b"\r\n", b"\n")
+        bundled = adapted(relative.as_posix(), data)
         destination = target / relative
-        records[str(relative)] = {"source_sha256": hashlib.sha256(data).hexdigest(),
+        records[relative.as_posix()] = {"source_sha256": hashlib.sha256(data).hexdigest(),
                                   "bundled_sha256": hashlib.sha256(bundled).hexdigest()}
         if args.check:
             if not destination.is_file() or destination.read_bytes() != bundled:
@@ -51,6 +52,7 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(bundled)
     metadata = {"game": GAME, "source_revision": revision, "files": records,
+                "hash_encoding": "UTF-8 with LF line endings",
                 "adaptations": (["local_runner.py: HostAdmission import is type-checking only"]
                                 if GAME == "bluff" else [])}
     manifest = ROOT / "local_evaluator" / "VENDOR.json"
