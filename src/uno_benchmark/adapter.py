@@ -82,7 +82,9 @@ def run_agent(select_action: SelectAction,
     traceback to stderr and exits non-zero so the organizer can restart it.
     """
     checkpoint: Any = None
-    for raw in sys.stdin:
+    for raw in iter(lambda: sys.stdin.buffer.readline(protocol.MAX_PROTOCOL_LINE + 2), b""):
+        if len(raw) > protocol.MAX_PROTOCOL_LINE + 1:
+            raise ValueError("organizer line exceeds protocol limit")
         line = raw.strip()
         if not line:
             continue

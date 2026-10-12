@@ -215,7 +215,8 @@ def _replay_event(beliefs: TableBeliefs, state: _ReplayState,
 
 def reconstruct(history: list[dict[str, Any]], own_seat: int) -> TableBeliefs:
     """Replay public events into table beliefs (no hidden state used)."""
-    beliefs = TableBeliefs(seats=[SeatBelief() for _ in range(4)])
+    players = next((len(e["hand_sizes"]) for e in history if isinstance(e.get("hand_sizes"), list)), 4)
+    beliefs = TableBeliefs(seats=[SeatBelief() for _ in range(players)])
     state = _ReplayState()
     for ev in history:
         _replay_event(beliefs, state, ev, own_seat)
