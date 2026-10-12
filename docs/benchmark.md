@@ -1,19 +1,19 @@
 # Organizer benchmark: command, reports, and packaging
 
 `tools/benchmark.py` measures a candidate submission in four-game rotation
-blocks. It needs a UNO engine checkout (organizer tooling dependency -- the
+blocks. It defaults to the bundled local evaluator (the
 benchmark agent itself never imports it).
 
 ## Command
 
 ```sh
-python3 tools/benchmark.py --uno /path/to/UNO --candidate /path/to/agent \
+python3 tools/benchmark.py --candidate /path/to/agent \
     --opponents benchmark --seed 1 --blocks 25 --report reports/run.json
 ```
 
 | Flag | Meaning (default) |
 |---|---|
-| `--uno` | UNO checkout path (else `$UNO_CHECKOUT`, else sibling `../UNO`) |
+| `--uno` | Optional UNO checkout override; defaults to `local_evaluator/` |
 | `--candidate` | candidate submission directory (required): `submission.json` + `src/` |
 | `--opponents` | `benchmark` (three benchmark instances), `random`, `heuristic`, `mixed` |
 | `--seed` | first block seed (`1`); block `b` uses seed `seed + b` |
@@ -36,9 +36,9 @@ as they do inside the container (`WORKDIR /app`). Exit code is 0 when the
 candidate caused zero fallbacks and zero faults, 2 otherwise. Measuring the benchmark itself:
 
 ```sh
-python3 tools/benchmark.py --uno /path/to/UNO --candidate . \
+python3 tools/benchmark.py --candidate . \
     --opponents random --seed 1 --blocks 100 --report reports/bench-vs-random.json
-python3 tools/benchmark.py --uno /path/to/UNO --candidate . \
+python3 tools/benchmark.py --candidate . \
     --opponents heuristic --seed 1 --blocks 100 --report reports/bench-vs-heuristic.json
 ```
 
