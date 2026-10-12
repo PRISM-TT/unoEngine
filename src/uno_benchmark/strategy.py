@@ -79,11 +79,13 @@ LOOKAHEAD_DEPTH = 4  # max own moves explored by the follow-up lookahead
 GUARANTEED_CHAIN_MAX = 4  # max own turns searched for a guaranteed finish
 
 
-def next_unfinished(seat: int, direction: int, finished: set[int]) -> int:
+def next_unfinished(
+    seat: int, direction: int, finished: set[int], players: int = 4
+) -> int:
     """Seat after ``seat`` in turn order that has not finished yet."""
     seat_now = seat
-    for _ in range(4):
-        seat_now = (seat_now + direction) % 4
+    for _ in range(players):
+        seat_now = (seat_now + direction) % players
         if seat_now not in finished:
             return seat_now
     return seat
@@ -111,6 +113,10 @@ class _TableContext:
     phase: str = "TURN"
     drawn_ref: str | None = None
     pending_penalty: int = 0
+
+    @property
+    def players(self) -> int:
+        return len(self.hand_sizes)
 
     def pool_total(self) -> int:
         """Total unknown cards available to the other seats."""
@@ -169,26 +175,26 @@ class _TableContext:
 
     def block_from(self, color: str | None, top: Face, first: int,
                    direction: int) -> float:
-        """Weighted must-draw pressure on up to three opponents in order.
+        """Weighted must-draw pressure on each opponent in turn order.
 
         ``first`` is the seat to move next after our action; pressure decays
-        1.0 / 0.5 / 0.25 by distance. Finished seats and ourselves end the
-        chain (a lone survivor has nobody to pressure).
+        by half at each seat. Finished seats are skipped, and reaching our own
+        seat ends the chain (a lone survivor has nobody to pressure).
         """
         total = 0.0
         weight = 1.0
         seat = first
-        for _ in range(3):
+        for _ in range(max(0, self.players - 1)):
             if seat == self.seat or seat in self.finished:
                 break
             total += weight * self.must_draw(seat, color, top)
             weight *= 0.5
-            seat = next_unfinished(seat, direction, self.finished)
+            seat = next_unfinished(seat, direction, self.finished, self.players)
         return total
 
     def block_score(self, color: str | None, top: Face) -> float:
         """Weighted must-draw pressure on the upcoming opponents."""
-        first = next_unfinished(self.seat, self.direction, self.finished)
+        first = next_unfinished(self.seat, self.direction, self.finished, self.players)
         return self.block_from(color, top, first, self.direction)
 
 
@@ -213,10 +219,11 @@ class _Position:
     direction: int
     finished: set[int]
     seat: int
+    players: int = 4
 
 
 def _resolve_effects(seat: int, direction: int, finished: set[int],
-                     kind: str) -> _Consequences:
+                     kind: str, players: int = 4) -> _Consequences:
     """Resolve ``kind`` played from ``seat`` into engine turn-order effects.
 
     Draw Two / WD4 hand the next unfinished seat the multiplier decision;
@@ -225,26 +232,26 @@ def _resolve_effects(seat: int, direction: int, finished: set[int],
     would have moved next is denied while the opposite side moves instead.
     """
     if kind == REVERSE:
-        denied = next_unfinished(seat, direction, finished)
+        denied = next_unfinished(seat, direction, finished, players)
         new_direction = -direction
-        nxt = next_unfinished(seat, new_direction, finished)
+        nxt = next_unfinished(seat, new_direction, finished, players)
         return _Consequences(new_direction, denied, None, nxt)
-    nxt = next_unfinished(seat, direction, finished)
+    nxt = next_unfinished(seat, direction, finished, players)
     if kind == SKIP:
-        after = next_unfinished(nxt, direction, finished)
+        after = next_unfinished(nxt, direction, finished, players)
         return _Consequences(direction, nxt, None, after)
     if kind in (DRAW_TWO, WILD_DRAW_FOUR):
         # Keep ``next_to_move`` as the eventual post-penalty seat for the
         # older scoring helpers, while recording the actual next decision:
         # the recipient may stack or accept the accumulated penalty.
-        after = next_unfinished(nxt, direction, finished)
+        after = next_unfinished(nxt, direction, finished, players)
         return _Consequences(direction, None, nxt, after, nxt)
     return _Consequences(direction, None, None, nxt)
 
 
 def _consequences(ctx: _TableContext, kind: str) -> _Consequences:
     """Resolve ``kind`` played from our seat (see :func:`_resolve_effects`)."""
-    return _resolve_effects(ctx.seat, ctx.direction, ctx.finished, kind)
+    return _resolve_effects(ctx.seat, ctx.direction, ctx.finished, kind, ctx.players)
 
 
 def _distinct_faces(hand: list[Face]) -> list[Face]:
@@ -286,7 +293,7 @@ def _chain_length(pos: _Position, depth: int) -> int:
             best = max(best, 1)
             continue
         kind = face[1]
-        cons = _resolve_effects(pos.seat, pos.direction, pos.finished, kind)
+        cons = _resolve_effects(pos.seat, pos.direction, pos.finished, kind, pos.players)
         actual_next = cons.decision_seat or cons.next_to_move
         if actual_next != pos.seat:
             best = max(best, 1)
@@ -295,7 +302,7 @@ def _chain_length(pos: _Position, depth: int) -> int:
             WILD, WILD_DRAW_FOUR) else face
         for color in _color_options(kind, face):
             child = _Position(tuple(remaining), new_top, color,
-                              cons.new_direction, pos.finished, pos.seat)
+                              cons.new_direction, pos.finished, pos.seat, pos.players)
             best = max(best, 1 + _chain_length(child, depth - 1))
     return best
 
@@ -320,7 +327,7 @@ def _can_finish_chain(pos: _Position, depth: int) -> bool:
         if not remaining:
             return True
         kind = face[1]
-        cons = _resolve_effects(pos.seat, pos.direction, pos.finished, kind)
+        cons = _resolve_effects(pos.seat, pos.direction, pos.finished, kind, pos.players)
         actual_next = cons.decision_seat or cons.next_to_move
         if actual_next != pos.seat:
             continue
@@ -328,7 +335,7 @@ def _can_finish_chain(pos: _Position, depth: int) -> bool:
             WILD, WILD_DRAW_FOUR) else face
         for color in _color_options(kind, face):
             child = _Position(tuple(remaining), new_top, color,
-                              cons.new_direction, pos.finished, pos.seat)
+                              cons.new_direction, pos.finished, pos.seat, pos.players)
             if _can_finish_chain(child, depth - 1):
                 return True
     return False
@@ -346,7 +353,7 @@ def _action_guarantees_finish(ctx: _TableContext, action: dict[str, Any],
         return False
     if not remaining:
         return True
-    cons = _resolve_effects(ctx.seat, ctx.direction, ctx.finished, kind)
+    cons = _resolve_effects(ctx.seat, ctx.direction, ctx.finished, kind, ctx.players)
     actual_next = cons.decision_seat or cons.next_to_move
     if actual_next != ctx.seat:
         return False
@@ -354,7 +361,7 @@ def _action_guarantees_finish(ctx: _TableContext, action: dict[str, Any],
     color = action.get("color") if wild else face[0]
     new_top: Face = (None, kind, None) if wild else face
     position = _Position(tuple(remaining), new_top, color,
-                         cons.new_direction, ctx.finished, ctx.seat)
+                         cons.new_direction, ctx.finished, ctx.seat, ctx.players)
     return _can_finish_chain(position, max_depth - 1)
 
 
@@ -363,7 +370,11 @@ def _build_context(observation: dict[str, Any]) -> _TableContext:
     seat = observation["seat"]
     hand_faces = [face_of(card) for card in observation.get("hand") or []]
     history = observation.get("history") or []
-    beliefs = knowledge.reconstruct(history, seat)
+    reported_hand_sizes = observation.get("hand_sizes")
+    hand_sizes = list(reported_hand_sizes) if isinstance(reported_hand_sizes, list) else []
+    beliefs = knowledge.reconstruct(history, seat, len(hand_sizes) or None)
+    if not hand_sizes:
+        hand_sizes = [0] * len(beliefs.seats)
     obs_top = face_of(observation.get("top_discard") or {})
     obs_active = observation.get("active_color")
     if (not beliefs.consistent or beliefs.top != obs_top
@@ -384,7 +395,7 @@ def _build_context(observation: dict[str, Any]) -> _TableContext:
         seat=seat,
         direction=observation.get("direction", 1),
         finished=set(observation.get("finished_order") or []),
-        hand_sizes=list(observation.get("hand_sizes") or [0, 0, 0, 0]),
+        hand_sizes=hand_sizes,
         hand_faces=hand_faces,
         beliefs=beliefs,
         pool=pool,
@@ -453,7 +464,7 @@ def _danger_delta(ctx: _TableContext, kind: str, cons: _Consequences,
 def _handover_penalty(ctx: _TableContext, color: str | None,
                       top: Face) -> float:
     """Penalty for passing the move to a live threat (no attack)."""
-    nxt = next_unfinished(ctx.seat, ctx.direction, ctx.finished)
+    nxt = next_unfinished(ctx.seat, ctx.direction, ctx.finished, ctx.players)
     return HAND_TURN_TO_ONE * ctx.finish_risk(nxt, color, top)
 
 
@@ -495,7 +506,7 @@ def _score_play(ctx: _TableContext, action: dict[str, Any]) -> float:
     # players can change the top and the single-move count is discounted.
     if decision_seat == ctx.seat and len(remaining) <= LOOKAHEAD_HAND_MAX:
         position = _Position(tuple(remaining), new_top, color,
-                             cons.new_direction, ctx.finished, ctx.seat)
+                             cons.new_direction, ctx.finished, ctx.seat, ctx.players)
         follow = float(_chain_length(position, LOOKAHEAD_DEPTH))
     else:
         follow = float(count_followup(remaining, new_top, color))

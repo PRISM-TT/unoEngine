@@ -102,7 +102,7 @@ class TableBeliefs:
     discard: list[Face] = field(default_factory=list)  # believed discard faces
     top: Face | None = None
     active_color: str | None = None
-    seats: list[SeatBelief] = field(default_factory=list)  # per seat 0..3
+    seats: list[SeatBelief] = field(default_factory=list)  # one belief per table seat
     consistent: bool = True  # replay agrees with the observation
 
 
@@ -213,9 +213,12 @@ def _replay_event(beliefs: TableBeliefs, state: _ReplayState,
     _check_recycling(beliefs, state, ev.get("discard_pile_size"))
 
 
-def reconstruct(history: list[dict[str, Any]], own_seat: int) -> TableBeliefs:
+def reconstruct(
+    history: list[dict[str, Any]], own_seat: int, players: int | None = None
+) -> TableBeliefs:
     """Replay public events into table beliefs (no hidden state used)."""
-    players = next((len(e["hand_sizes"]) for e in history if isinstance(e.get("hand_sizes"), list)), 4)
+    if players is None:
+        players = next((len(e["hand_sizes"]) for e in history if isinstance(e.get("hand_sizes"), list)), 4)
     beliefs = TableBeliefs(seats=[SeatBelief() for _ in range(players)])
     state = _ReplayState()
     for ev in history:
