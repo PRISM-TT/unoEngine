@@ -28,7 +28,7 @@ class LocalEvaluatorTests(unittest.TestCase):
         source = ROOT / "local_evaluator/src" / ("triad_" + GAME)
         for name, record in manifest["files"].items():
             self.assertEqual(hashlib.sha256((source / name).read_bytes()).hexdigest(), record["bundled_sha256"])
-        self.assertEqual({str(p.relative_to(source)) for p in source.rglob("*")
+        self.assertEqual({p.relative_to(source).as_posix() for p in source.rglob("*")
                           if p.is_file() and "__pycache__" not in p.parts}, set(manifest["files"]))
         self.assertFalse((source / "server.py").exists())
         self.assertFalse((source / "submissions.py").exists())

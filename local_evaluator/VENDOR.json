@@ -1,6 +1,6 @@
 {
   "game": "uno",
-  "source_revision": "3854ce82321b587aea87539bb663bf447b26fa3c",
+  "source_revision": "5b67e5d7a927061c637c7111fb2ad6fbaa19f207",
   "files": {
     "__init__.py": {
       "source_sha256": "95370bac24e610c551e16f7f70921e5dec65ea9be281e509083cc3016565f092",
